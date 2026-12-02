@@ -15,27 +15,24 @@
             margin-left: 8px;
         }
 
-        /* TB drug history: duration value and unit radios on one line */
-        td.tb-drug-duration {
+        /* label + value + unit radios on one line */
+        .one-line {
             white-space: nowrap;
         }
-        td.tb-drug-duration > span {
+        .one-line > span,
+        .one-line label,
+        .one-line input[type="radio"] {
             display: inline-block;
+            float: none;
             vertical-align: middle;
         }
-        td.tb-drug-duration input[type="text"] {
+        .one-line input[type="text"] {
             display: inline-block;
             width: 60px;
             min-width: 0;
             margin-right: 10px;
         }
-        td.tb-drug-duration input[type="radio"],
-        td.tb-drug-duration label {
-            display: inline;
-            float: none;
-            vertical-align: middle;
-        }
-        td.tb-drug-duration label {
+        .one-line span label {
             margin: 0 10px 0 2px;
         }
 
@@ -110,7 +107,7 @@
 
     <ifMode mode="VIEW" include="false">
         <h1>
-            <uimessage code="pihcore.history.title"/>
+            <uimessage code="TB Baseline History"/>
         </h1>
     </ifMode>
 
@@ -384,7 +381,7 @@
                                     <obs conceptId="CIEL:1282" answerConceptId="{tbDrugId}" style="checkbox"
                                          toggle="{id: '{toggleName}-tb-drug-duration', style: 'dim'}"/>
                                 </td>
-                                <td class="tb-drug-duration {toggleName}-tb-drug-duration">
+                                <td class="one-line {toggleName}-tb-drug-duration">
                                     <obs id="tb-drug-duration-{toggleName}" conceptId="CIEL:159368"  />
                                     <obs id="tb-drug-duration-unit-{toggleName}" conceptId="CIEL:1732" style="radio"
                                          answerConceptIds="CIEL:1072,CIEL:1073,CIEL:1074,CIEL:1734" />
@@ -417,9 +414,7 @@
                     <render tbDrugId="CIEL:73581" tbDrugName="Clofazimine" toggleName="Clofazimine" />
                     <render tbDrugId="CIEL:104315" tbDrugName="Imipenem/Cilastatin" toggleName="ImipenemCilastatin" />
                     <render tbDrugId="CIEL:79611" tbDrugName="Meropenem" toggleName="Meropenem" />
-
-                    <!-- ToDo: Add concept
-                    <render tbDrugId="CIEL:84836" tbDrugName="Terizidone" toggleName="Terizidone"/> -->
+                    <render tbDrugId="CIEL:84836" tbDrugName="Terizidone" toggleName="Terizidone"/>
                     <render tbDrugId="CIEL:5622" tbDrugName="Other" toggleName="other"/>
 
                 </repeat>
@@ -432,6 +427,10 @@
     <section id="family-history" sectionTag="fieldset" headerTag="legend" headerStyle="title"
              headerCode="zl.consultNote.familyHistory.title">
         <div class="section-container">
+
+            <label>
+                <uimessage code="Any other family history of illness?" />
+            </label>
             <familyHistoryRelativeCheckboxes concept="PIH:ASTHMA" relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
             <familyHistoryRelativeCheckboxes concept="PIH:HEART DISEASE" relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
             <familyHistoryRelativeCheckboxes concept="PIH:DIABETES" relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
@@ -459,234 +458,152 @@
                  headerCode="pihcore.ncd.social.history.title">
             <div class="section-container">
                 <!-- Prison -->
-                <div class="side-by-side">
-                    <label>
-                        <uimessage code="Ever been in prison"/>:
-                    </label>
-                    <!-- ToDo
-                    <obs id="prison" conceptId="CIEL:159449"
-                         answerConceptIds="CIEL:159450,CIEL:1090,CIEL:159452" style="radio">
-                        <controls>
-                            <when value="CIEL:159450" thenDisplay="#jail-time" />
-                        </controls>
-                    </obs>
-                    -->
-                </div>
-                <div id="jail-time" class="indented">
-                    <p>
-
+                <div id="pen" class="two-columns">
+                    <p class="side-by-side">
+                        <label>
+                            <uimessage code="Ever imprisoned?"/>
+                        </label>
+                        <obs id="ever-prison" conceptId="PIH:21929"
+                             answerConceptIds="CIEL:1065,CIEL:1066,CIEL:1067" style="radio">
+                            <controls>
+                                <when value="CIEL:1065" thenDisplay="#jail-time" />
+                            </controls>
+                        </obs>
+                    </p>
+                    <div id="jail-time" class="side-by-side">
                         <label>When was the patient in prison?</label>
                         <obs id="prison-status" conceptId="PIH:21873"
-                             answerConceptIds="CIEL:159450,CIEL:1090,CIEL:159452" style="radio">
+                             answerConceptIds="CIEL:159450,CIEL:159452" style="radio">
                         </obs>
+                        <br/>
                         <obsgroup groupingConceptId="PIH:21874" showIfEmpty="false">
-                            <div class="side-by-side">
-                                <obs conceptId="PIH:21875" />
+                            <div class="one-line">
+                                <label>
+                                    Duration of incarceration
+                                </label>
+                                <obs conceptId="PIH:21875"/>
                                 <obs conceptId="CIEL:1732" style="radio"
                                      answerConceptIds="CIEL:1072,CIEL:1073,CIEL:1074,CIEL:1734" />
                             </div>
                         </obsgroup>
-                    </p>
+                    </div>
                 </div>
 
-
                 <!-- Alcohol use -->
-                <p class="side-by-side">
-                    <label>
-                        <uimessage code="pihcore.habits.alcohol"/>:
-                    </label>
-                    <obs id="alcohol" conceptId="CIEL:159449"
-                         answerConceptIds="CIEL:159450,CIEL:1090,CIEL:159452" style="radio">
-                        <controls>
-                            <when value="CIEL:159450" thenDisplay="#amt-alcohol" />
-                        </controls>
-                    </obs>
-                </p>
-                <div id="amt-alcohol" class="indented">
-                    <p>
-                        <label>Standard alcoholic drinks per week?</label>
-                        <obs conceptId="PIH:21868" />
-                    </p>
+                <div id="alkey" class="two-columns">
+                    <div>
+                        <p class="side-by-side">
+                            <label>
+                                <uimessage code="pihcore.habits.alcohol"/>
+                            </label>
+                            <obs id="alcohol" conceptId="CIEL:159449"
+                                 answerConceptIds="CIEL:159450,CIEL:1090,CIEL:159452,CIEL:1067" style="radio">
+                                <controls>
+                                    <when value="CIEL:159450" thenDisplay="#amt-alcohol"/>
+                                    <when value="CIEL:159452" thenDisplay="#amt-alcohol"/>
+                                </controls>
+                            </obs>
+                        </p>
+                    </div>
+                    <div id="amt-alcohol" class="one-line">
+                            <label>Standard alcoholic drinks per week</label>
+                            <obs conceptId="PIH:21868"/>
+                    </div>
                 </div>
 
                 <!-- Tobacco use -->
-                <p class="side-by-side">
-                    <label><uimessage code="pihcore.habits.smoking"/>:</label>
-                    <obs id="tobacco" conceptId="CIEL:163731"
-                         answerConceptIds="CIEL:159450,CIEL:1090,CIEL:159452" style="radio">
-                        <controls>
-                            <when value="CIEL:159450" thenDisplay="#tobacco-use" />
-                        </controls>
-                    </obs>
-                </p>
-
-                <div id="tobacco-use" class="indented">
-                    <label>
-                        <uimessage code="Mode of use" />
-                    </label>
-                    <repeat>
-                        <template>
-                            <obs conceptId="PIH:3338" style="checkbox" answerConceptId="PIH:{ansId}"/>
-                        </template>
-                        <render ansId="21870" comment="smoking" />
-                        <render ansId="21871" comment="chewing tobacco" />
-                        <render ansId="21872" comment="snuff" />
-                    </repeat>
-
-                    <label>
-                        <uimessage code="pihcore.habits.packsPerYear" />
-                        (20 cigarettes per day x 1 year = 1 pack year)
-                    </label>
-                    <obs conceptId="PIH:11949" />
+                <div id="smokey" class="two-columns">
+                    <div>
+                        <p class="side-by-side">
+                            <label>
+                                <uimessage code="Uses tobacco?"/>
+                            </label>
+                            <obs id="tobacco" conceptId="CIEL:163731"
+                                 answerConceptIds="CIEL:159450,CIEL:1090,CIEL:159452,CIEL:1067" style="radio">
+                                <controls>
+                                    <when value="CIEL:159450" thenDisplay="#tobacco-use" />
+                                    <when value="CIEL:159452" thenDisplay="#tobacco-use" />
+                                </controls>
+                            </obs>
+                        </p>
+                    </div>
+                    <div id="tobacco-use">
+                        <label>
+                            <uimessage code="Mode of use" />
+                        </label>
+                        <repeat>
+                            <template>
+                                <obs conceptId="PIH:3338" style="checkbox" answerConceptId="PIH:{ansId}"/>
+                            </template>
+                            <render ansId="21870" comment="smoking" />
+                            <render ansId="21871" comment="chewing tobacco" />
+                            <render ansId="21872" comment="snuff" />
+                        </repeat>
+                        <br/>
+                        <p class="one-line">
+                            <label>
+                                <uimessage code="pihcore.habits.packsPerYear" />
+                            </label>
+                            <obs conceptId="PIH:11949" />
+                            <br/>
+                            <label>
+                                <i>
+                                20 cigarettes per day x 1 year = 1 pack year
+                                </i>
+                            </label>
+                        </p>
+                    </div>
                 </div>
 
                 <!-- Drug use -->
-                <p class="side-by-side">
-                    <label>
-                        <uimessage code="pihcore.habits.drugs"/>:
-                    </label>
-                    <obs conceptId="CIEL:162556" answerConceptIds="CIEL:159450,CIEL:1090,CIEL:159452" style="radio"/>
-                    <br/>
-                    <div class="indented">
-                        <label>
-                            <uimessage code="pihcore.habits.drugName"/>
-                        </label>
-                        <obs conceptId="PIH:6489"/>
+                <div id="rec-drugs" class="two-columns">
+                    <div>
+                        <p class="side-by-side">
+                            <label>
+                                <uimessage code="pihcore.habits.drugs"/>
+                            </label>
+                            <obs id="drug-status-q" conceptId="CIEL:162556" answerConceptIds="CIEL:159450,CIEL:1090,CIEL:159452"
+                                 style="radio">
+                                <controls>
+                                    <when value="CIEL:159450" thenDisplay="#drug-use" />
+                                    <when value="CIEL:159452" thenDisplay="#drug-use" />
+                                </controls>
+                            </obs>
+                        </p>
                     </div>
-                </p>
+                    <div id="drug-use" >
+                        <div class="one-line">
+                            <label>
+                                <uimessage code="pihcore.habits.drugName"/>
+                            </label>
+                            <obs conceptId="PIH:6489" style="textarea" rows="1"/>
+                        </div>
+
+                        <div>
+                            <label>
+                                <uimessage code="Route of use" />
+                            </label>
+                            <!-- ToDo:  add concept
+                            <repeat>
+                                <template>
+                                    <obs conceptId="PIH:21930" style="checkbox" answerConceptId="{ansId}"/>
+                                </template>
+                                <render ansId="CIEL:160241" comment="inhaled/smoked" />
+                                <render ansId="CIEL:160240" comment="oral" />
+                                <render ansId="CIEL:105" comment="injected" />
+                            </repeat> -->
+
+                        </div>
+
+                    </div>
+                </div>
             </div>
         </section>
 
-    <section id="previous-hospital" sectionTag="fieldset" headerTag="legend" headerStyle="title"
-             headerCode="zl.consultNote.previousHospitalization.title">
+    <section id="vital-signs" sectionTag="fieldset" headerTag="legend" headerStyle="title"
+             headerCode="mirebalais.task.vitals.label">
         <div class="section-container">
-            <table>
-                <tr>
-                    <th>
-                        <label>
-                            <uimessage code="pihcore.admitDate"/>
-                        </label>
-                    </th>
-
-                    <th>
-                        <label>
-                            <uimessage code="pihcore.dischargeDate"/>
-                        </label>
-                    </th>
-
-                    <th>
-                        <label>
-                            <uimessage code="pihcore.hospitalName"/>
-                        </label>
-                    </th>
-
-                    <!--
-                    <th>
-                        <label>
-                            <uimessage code="pihcore.remarks"/>
-                        </label>
-                    </th>
-                    -->
-                    <th>
-                        <label>
-                            <uimessage code="pihcore.reasonHospitalized"/>
-                        </label>
-                    </th>
-                </tr>
-
-                <tr>
-                    <obsgroup groupingConceptId="PIH:HOSPITALIZATION CONSTRUCT">
-                        <td>
-                            <obs conceptId="CIEL:1640" allowTime="false"/> <!-- Admit date -->
-                        </td>
-                        <td>
-                            <obs conceptId="CIEL:1641" allowTime="false"/> <!-- Exit date -->
-                        </td>
-                        <td>
-                            <obs conceptId="CIEL:162724"/> <!-- Health facility location -->
-                        </td>
-                        <!-- Comment
-                        <td>
-                            <obs conceptId="PIH:6899"/>
-                        </td>
-                        -->
-                        <td>
-                            <obs conceptId="CIEL:162879"/> <!-- Reason for hospitalization -->
-                        </td>
-                    </obsgroup>
-                </tr>
-                <tr>
-                    <obsgroup groupingConceptId="PIH:HOSPITALIZATION CONSTRUCT">
-                        <td>
-                            <obs conceptId="CIEL:1640" allowTime="false"/> <!-- Admit date -->
-                        </td>
-                        <td>
-                            <obs conceptId="CIEL:1641" allowTime="false"/> <!-- Exit date -->
-                        </td>
-                        <td>
-                            <obs conceptId="CIEL:162724"/> <!-- Health facility location -->
-                        </td>
-                        <!-- Comment
-                        <td>
-                            <obs conceptId="PIH:6899"/>
-                        </td>
-                        -->
-                        <td>
-                            <obs conceptId="CIEL:162879"/> <!-- Reason for hospitalization -->
-                        </td>
-                    </obsgroup>
-                </tr>
-                <tr>
-                    <obsgroup groupingConceptId="PIH:HOSPITALIZATION CONSTRUCT">
-                        <td>
-                            <obs conceptId="CIEL:1640" allowTime="false"/> <!-- Admit date -->
-                        </td>
-                        <td>
-                            <obs conceptId="CIEL:1641" allowTime="false"/> <!-- Exit date -->
-                        </td>
-                        <td>
-                            <obs conceptId="CIEL:162724"/> <!-- Health facility location -->
-                        </td>
-                        <!-- Comment
-                        <td>
-                            <obs conceptId="PIH:6899"/>
-                        </td>
-                        -->
-                        <td>
-                            <obs conceptId="CIEL:162879"/> <!-- Reason for hospitalization -->
-                        </td>
-                    </obsgroup>
-                </tr>
-            </table>
-
-            <label>
-                <uimessage code="pihcore.comment"/>
-            </label>
-            <obs conceptId="PIH:Hospitalization comment" style="textarea"/>
-
-        </div>
-    </section>
-
-    <section id="current-medications" sectionTag="fieldset" headerTag="legend" headerStyle="title"
-             headerCode="zl.consultNote.currentMedications.title">
-        <div class="section-container">
-            <!-- Médicaments actuels -->
-            <p>
-                <obs conceptId="PIH:CURRENT MEDICATIONS" style="textarea"/>
-            </p>
-        </div>
-    </section>
-
-    <section id="diagnostic-tests-history" sectionTag="fieldset" headerTag="legend" headerStyle="title"
-             headerCode="zl.consultNote.diagnosticTestsHistory.title">
-        <div class="section-container">
-            <!-- Examens paracliniques déjà effectués, Résultats, Date -->
-            <p>
-                <label>
-                    <uimessage code="zl.consultNote.diagnosticTestsHistory.comment"/>
-                </label>
-                <obs conceptId="PIH:DIAGNOSTIC TESTS HISTORY" style="textarea"/>
-            </p>
+            <subform path="configuration/pih/subforms/vital-signs-widget.xml"/>
         </div>
     </section>
 

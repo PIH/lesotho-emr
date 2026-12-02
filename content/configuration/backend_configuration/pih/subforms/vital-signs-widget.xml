@@ -1,0 +1,169 @@
+<div id="vital-signs-widget">
+    <subform path="configuration/pih/subforms/vital-signs-widget.css"/>
+
+    <div class="vitals two-columns">
+        <div class="vitals-cell">
+            <div>
+                <label>
+                    <uimessage code="mirebalais.vitals.weight.title"/>
+                </label>
+
+                <span class="small">
+                    <obs conceptId="PIH:WEIGHT (KG)" id="weight_kg"
+                         showUnits="emr.units.kilograms" unitsCssClass="append-to-value"/>
+                </span>
+            </div>
+
+            <div>
+                <!-- only show BMI if patient is more than 5 years old (on the encounterDate) -->
+                <includeIf velocityTest="$patient.getAge($encounter.getEncounterDatetime()) > 5">
+
+                    <label>
+                        <uimessage code="mirebalais.vitals.bmi.title"/>
+                    </label>
+
+                    <span id="no-calculated-bmi">
+                        <uimessage code="mirebalais.vitals.bmi.instructions"/>
+                    </span>
+                    <span id="calculated-bmi-wrapper">
+                        <span id="calculated-bmi-label">
+                            <uimessage code="mirebalais.vitals.bmi.display"/>
+                        </span>
+                        <span id='calculated-bmi' class="value"></span>
+                    </span>
+
+                </includeIf>
+            </div>
+
+            <div>
+                <div class="colorCodingValue">
+                    <label>
+                        <uimessage code="mirebalais.vitals.pulse.title"/>
+                    </label>
+                    <span class="small">
+                        <obs conceptId="CIEL:5087" id="heart_rate" class="vitals-values"
+                             showUnits="emr.units.perMinute" unitsCssClass="append-to-value"/>
+                    </span>
+                </div>
+            </div>
+
+            <div class="colorCodingValue">
+                <label>
+                    <uimessage code="mirebalais.vitals.bloodPressure.title"/>
+                </label>
+                <span class="small">
+                    <span class="append-to-value left">
+                        <obs conceptId="CIEL:5085" id="bp_systolic" class="vitals-values"/>
+                    </span>
+                    <span class="append-to-value left">/</span>
+                    <span class="append-to-value left">
+                        <obs conceptId="CIEL:5086" id="bp_diastolic" class="vitals-values"/>
+                    </span>
+                    <ifMode mode="VIEW" include="false">
+                    <br></br>
+                    </ifMode>
+                    <span class="append-to-value">mm/Hg</span>
+                </span>
+            </div>
+            <br/>
+
+            <div class="colorCodingValue">
+                <label>
+                    <uimessage code="o2Sat"/>
+                </label>
+                <span class="small">
+                    <obs conceptId="CIEL:5092" id="o2_sat" class="vitals-values"
+                         showUnits="emr.units.percent" unitsCssClass="append-to-value"/>
+                </span>
+            </div>
+        </div>
+
+        <div>
+            <div>
+                <label>
+                    <uimessage code="mirebalais.vitals.height.title"/>
+                </label>
+
+                <span class="small">
+                    <obs conceptId="PIH:HEIGHT (CM)" id="height_cm" showUnits="emr.units.centimeters"
+                         unitsCssClass="append-to-value"/>
+                </span>
+            </div>
+
+            <div>
+                <!-- only show MUAC if patient is less than 13 years old (on the encounterDate) OR female -->
+                <includeIf
+                        velocityTest="(13 > $patient.getAge($encounter.getEncounterDatetime())) || $patient.gender == 'F' ">
+
+                    <label>
+                        <uimessage code="mirebalais.vitals.muac.navigation.title"/>
+                    </label>
+                    <!-- add cm for view if in view mode -->
+                    <ifMode mode="VIEW">
+                        <p>
+                            <span class="obs-field">
+                                <span id="muac_cm_display" class="value"/>
+                                <span class="append-to-value">
+                                    <uimessage code="emr.units.centimeters"/>
+                                </span>
+                            </span>
+                        </p>
+                    </ifMode>
+                    <!-- add cm field for conversion if in edit mode -->
+                    <ifMode mode="VIEW" include="false">
+                        <p class="left">
+                            <span class="obs-field small">
+                                <input type="text" id="muac_cm" size="5" min="5" max="50" class="number numeric-range cm"/>
+                                <span class="append-to-value">
+                                    <uimessage code="emr.units.centimeters"/>
+                                </span>
+                                <span class="error field-error" style="display: none"/>
+                            </span>
+                        </p>
+                        <p class="left small">
+                            <uimessage code="mirebalais.vitals.or"/>
+                        </p>
+                    </ifMode>
+                    <!-- this will be manually hidden in view mode (we need it to be rendered because we need to pluck the mm measurement from it -->
+                    <p class="mm small">
+                        <obs conceptId="PIH:7956" id="muac_mm" showUnits="emr.units.millimeters"
+                             unitsCssClass="append-to-value"/>
+                    </p>
+                </includeIf>
+            </div>
+
+            <div class="colorCodingValue">
+                <label>
+                    <uimessage code="mirebalais.vitals.respiratoryRate.title"/>
+                </label>
+                <span class="small">
+                    <obs conceptId="CIEL:5242" id="respiratory_rate" class="vitals-values"
+                         showUnits="emr.units.perMinute" unitsCssClass="append-to-value"/>
+                </span>
+            </div>
+            <br/>
+
+            <div class="colorCodingValue">
+                <label>
+                    <uimessage code="mirebalais.vitals.temperature.title"/>
+                </label>
+                <span class="small">
+                    <obs conceptId="CIEL:5088" id="temperature_c" class="vitals-values"
+                         showUnits="emr.units.degreesCelsius" unitsCssClass="append-to-value"/>
+                </span>
+            </div>
+            <br/>
+
+            <div class="colorCodingValue">
+                <label>
+                    <uimessage code="mirebalais.vitals.bloodGlucose.title"/>
+                </label>
+                <span class="small">
+                    <obs conceptId="CIEL:1458" id="glucose" class="vitals-values"
+                         showUnits="true" unitsCssClass="append-to-value"/>
+                </span>
+            </div>
+        </div>
+
+    </div>
+</div>
