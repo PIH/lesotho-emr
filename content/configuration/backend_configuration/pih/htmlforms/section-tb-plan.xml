@@ -2,28 +2,10 @@
         id="lesotho-plan"
         formUuid="a4474c1e-dc45-4773-a091-1e1e87bee269"
         formName="TB Plan"
-        formVersion="2.0">
+        formVersion="1.0">
 
     <postSubmissionAction class="org.openmrs.module.pihcore.htmlformentry.action.ApplyDispositionAction"/>
     <postSubmissionAction class="org.openmrs.module.pihcore.htmlformentry.action.SetOrderAutoExpireDateAction"/>
-
-    <style type="text/css">
-
-        form fieldset {
-            display: block;
-        }
-
-        p.radio > * {
-            display: inline;
-            float: none !important;
-            min-width: initial;
-        }
-
-        label {
-            padding: 0px 3px 0px 0px;
-        }
-
-    </style>
 
     <ifMode mode="VIEW" include="false">
         <h1>
@@ -36,32 +18,6 @@
         <div class="section-container">
             <p>
                 <obs conceptId="CIEL:162749" style="textarea" rows="5" id="clinical-management-plan"/>
-            </p>
-        </div>
-    </section>
-
-    <section id="hiv-counselling" sectionTag="fieldset" headerTag="legend" headerStyle="title"
-             headerCode="pihcore.vct">
-        <div class="section-container">
-            <p class="radio">
-                <obs conceptId="PIH:11381" style="radio"
-                     labelText="Counselled for HIV testing:  "
-                     answerConceptIds="CIEL:1065,CIEL:1066,CIEL:1067"
-                     answerCodes="yes,no,unknown"
-                     answerSeparator=" " required="true"/>
-            </p>
-        </div>
-    </section>
-
-    <section id="family-planning" sectionTag="fieldset" headerTag="legend" headerStyle="title"
-             headerCode="pihcore.familyPlanning.title">
-        <div class="section-container">
-            <p class="radio">
-                <obs conceptId="CIEL:1382" style="radio"
-                     labelText="Offered and accepted family planning information:  "
-                     answerConceptIds="PIH:YES,PIH:NO,PIH:unknown"
-                     answerCodes="Yes,No,Unknown"
-                     answerSeparator=" " required="true"/>
             </p>
         </div>
     </section>
@@ -111,6 +67,13 @@
             </div>
         </div>
     </section>
+
+    <section id="test-orders" sectionTag="fieldset" headerTag="legend" headerStyle="title" headerCode="pihcore.lab.lab_tests.title">
+        <div class="section-container">
+            <pihLabOrder />
+        </div>
+    </section>
+
     <section id="drug-orders" sectionTag="fieldset" headerTag="legend" headerStyle="title" headerCode="pihcore.visitNote.orders.medications">
         <div class="section-container">
             <subform path="configuration/pih/subforms/drug-order-widget.xml"/>
@@ -125,24 +88,26 @@
     <section id="disposition-section" sectionTag="fieldset" headerTag="legend" headerStyle="title"
              headerCode="coreapps.consult.disposition">
 
-        <div class="section-container" >
+        <div class="section-container two-columns" >
+            <div>
+                <div id="disposition">
+                    <encounterDisposition required="true" id="encounter-disposition" />
+                </div>
 
-            <div id="disposition">
-                <encounterDisposition required="true" id="encounter-disposition" />
+                <label>
+                    <uimessage code="pihcore.comment"/>
+                </label>
+                <obs conceptId="PIH:DISPOSITION COMMENTS" style="text"/>
             </div>
 
-            <label>
-                <uimessage code="pihcore.comment"/>
-            </label>
-            <obs conceptId="PIH:DISPOSITION COMMENTS" style="text"/>
-
-            <p class="narrow">
-                <label>
-                    <lookup expression="fn.getConcept('PIH:RETURN VISIT DATE').name"/>
-                </label>
-                <obs conceptId="PIH:RETURN VISIT DATE" allowFutureDates="true" allowPastDates="false" id="apptDate"/>
-            </p>
-
+            <div>
+                <p class="narrow">
+                    <label>
+                        <lookup expression="fn.getConcept('PIH:RETURN VISIT DATE').name"/>
+                    </label>
+                    <obs conceptId="PIH:RETURN VISIT DATE" allowFutureDates="true" allowPastDates="false" id="apptDate"/>
+                </p>
+            </div>
         </div>
 
     </section>

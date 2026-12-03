@@ -428,9 +428,40 @@
              headerCode="zl.consultNote.familyHistory.title">
         <div class="section-container">
 
-            <label>
-                <uimessage code="Any other family history of illness?" />
-            </label>
+            <div id="mdr-contact" class="two-columns">
+                <p class="side-by-side">
+                    <label>
+                        <uimessage code="Household contact of someone with documented MDR-TB?"/>
+                    </label>
+                    <br/>
+                    <obs id="mdrtb-contact-q" conceptId="PIH:21931"
+                         answerConceptIds="CIEL:1065,CIEL:1066" style="radio">
+                        <controls>
+                            <when value="CIEL:1065" thenDisplay="#tb-contact-info" />
+                        </controls>
+                    </obs>
+                </p>
+                <div id="tb-contact-info" class="side-by-side">
+                    <obsgroup groupingConceptId="PIH:21932" showIfEmpty="false">
+                        <strong>
+                            <uimessage code="MDR-TB index case" />
+                        </strong>
+                        <div>
+                            <obs conceptId="CIEL:164352" labelCode="Relationship"/><br/>
+                            <obs conceptId="CIEL:159391" labelCode="DST result" /><br/>
+                            <label>
+                                <uimessage code="Laboratory name" />
+                            </label>
+                            <obs conceptId="PIH:21809" /><br/>
+                            <obs conceptId="CIEL:160136" labelCode="Treatment regimen" />
+                        </div>
+                    </obsgroup>
+                </div>
+            </div>
+
+            <strong>
+                <uimessage code="Other family history" />
+            </strong>
             <familyHistoryRelativeCheckboxes concept="PIH:ASTHMA" relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
             <familyHistoryRelativeCheckboxes concept="PIH:HEART DISEASE" relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
             <familyHistoryRelativeCheckboxes concept="PIH:DIABETES" relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
@@ -583,7 +614,6 @@
                             <label>
                                 <uimessage code="Route of use" />
                             </label>
-                            <!-- ToDo:  add concept
                             <repeat>
                                 <template>
                                     <obs conceptId="PIH:21930" style="checkbox" answerConceptId="{ansId}"/>
@@ -591,10 +621,8 @@
                                 <render ansId="CIEL:160241" comment="inhaled/smoked" />
                                 <render ansId="CIEL:160240" comment="oral" />
                                 <render ansId="CIEL:105" comment="injected" />
-                            </repeat> -->
-
+                            </repeat>
                         </div>
-
                     </div>
                 </div>
             </div>
