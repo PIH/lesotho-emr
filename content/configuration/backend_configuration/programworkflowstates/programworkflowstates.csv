@@ -1,0 +1,7 @@
+Uuid,Void/Retire,Workflow,State concept,Initial,Terminal
+${programWorkflow.mdrtbTreatment.state.new.uuid},,${programWorkflow.mdrtbTreatment.uuid},PIH:6964,true,
+${programWorkflow.mdrtbTreatment.state.relapse.uuid},,${programWorkflow.mdrtbTreatment.uuid},CIEL:160033,true,
+${programWorkflow.mdrtbTreatment.state.afterLTFU.uuid},,${programWorkflow.mdrtbTreatment.uuid},PIH:21947,true,
+${programWorkflow.mdrtbTreatment.state.after1stFail.uuid},,${programWorkflow.mdrtbTreatment.uuid},PIH:21948,true,
+${programWorkflow.mdrtbTreatment.state.afterDrFail.uuid},,${programWorkflow.mdrtbTreatment.uuid},PIH:21949,true,
+${programWorkflow.mdrtbTreatment.state.otherTreatment.uuid},,${programWorkflow.mdrtbTreatment.uuid},PIH:21950,true,
