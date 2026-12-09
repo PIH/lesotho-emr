@@ -321,6 +321,7 @@
             <pastMedicalHistoryCheckbox concept="PIH:HYPERTENSION" label="pihcore.medicalhistory.hypertension"/>
             <pastMedicalHistoryCheckbox concept="PIH:HEART DISEASE" specify="true" class="medicalHistoryText patientHistory" />
             <pastMedicalHistoryCheckbox concept="CIEL:134337" label="Psychiatric illness" specify="true" class="medicalHistoryText patientHistory" />
+            <pastMedicalHistoryCheckbox concept="PIH:SURGERY" specify="true" class="medicalHistoryText patientHistory"/>
             <br/>
 
             <div class="two-columns-without-divs">
@@ -331,7 +332,6 @@
                                             specify="true" class="medicalHistoryText patientHistory"/>
                 <pastMedicalHistoryCheckbox concept="CIEL:143849" comment="Congenital malformations"
                                             specify="true" class="medicalHistoryText patientHistory"/>
-                <pastMedicalHistoryCheckbox concept="PIH:SURGERY" specify="true" class="medicalHistoryText patientHistory"/>
                 <pastMedicalHistoryCheckbox concept="PIH:Traumatic Injury" specify="true" class="medicalHistoryText patientHistory"/>
                 <pastMedicalHistoryCheckbox concept="PIH:MALNUTRITION"/>
                 <pastMedicalHistoryCheckbox concept="PIH:MEASLES"/>
@@ -349,12 +349,6 @@
 
                 <pastMedicalHistoryCheckbox concept="PIH:OTHER" code="pihcore.other" specify="true" class="medicalHistoryText patientHistory"/>
             </div>
-
-            <br/>
-            <h4>Surgical history</h4>
-            <p>
-                <obs conceptId="PIH:21927" style="textarea" />
-            </p>
 
             <br/>
             <h4>Baseline / Home medications</h4>
