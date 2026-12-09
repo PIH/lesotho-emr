@@ -43,6 +43,20 @@
                 max-height: none; /* Allows the height to adjust automatically */
             }
         </ifMode>
+        <ifMode mode="VIEW" include="false">
+            /* mch.js freezes an open section's max-height at its height on page load (edit mode). If the
+               content grows after that, the 2-column layout overflows into a hidden 3rd column, so the
+               comment textarea only appears when tabbed into. Let open sections size to their content. */
+            .collapsible-content.open {
+                max-height: none !important;
+            }
+
+            /* keep each column (findings / comment) together, so the comment label stays with its textarea */
+            .two-columns-without-divs.exam > div {
+                break-inside: avoid;
+                -webkit-column-break-inside: avoid;
+            }
+        </ifMode>
     </style>
 
     <ifMode mode="VIEW" include="false">
@@ -135,7 +149,6 @@
 
         <p/>
 
-        <subform path="configuration/pih/subforms/exam/exam-other.xml"/>
     </div>
     </div>
 
@@ -144,6 +157,76 @@
     <section id="neuropathy" sectionTag="fieldset" headerTag="legend" headerStyle="title"
              headerCode="Peripheral neuropathy exam">
         <div class="section-container">
+            <p class="side-by-side">
+                <label>
+                    <uimessage code="Brief peripheral neuropathy screen " />
+                </label>
+                <!-- ToDo: Add concept
+                <obs conceptId="CIEL:170977" style="radio"
+                     answers="0,1,2,3,4,5,6,7,8,9,10"
+                     answerLabels="0,1,2,3,4,5,6,7,8,9,10" />
+                 -->
+            </p>
+
+            <p>
+                <label>
+                    <uimessage code="Subjective symptoms" />
+                </label>
+                <div class="two-columns indented">
+                    <div>
+                        <label>
+                            <uimessage code="Left" />
+                        </label>
+                        <!-- obs conceptId="CIEL:x" style="x"/ -->
+                    </div>
+                    <div>
+                        <label>
+                            <uimessage code="Right" />
+                        </label>
+                        <!-- obs conceptId="CIEL:x" style="x"/ -->
+                    </div>
+                </div>
+            </p>
+
+            <p>
+                <label>
+                    <uimessage code="Vibration perception" />
+                </label>
+                <div class="two-columns indented">
+                    <div>
+                        <label>
+                            <uimessage code="Left" />
+                        </label>
+                        <!-- obs conceptId="CIEL:x" style="x"/ -->
+                    </div>
+                    <div>
+                        <label>
+                            <uimessage code="Right" />
+                        </label>
+                        <!-- obs conceptId="CIEL:x" style="x"/ -->
+                    </div>
+                </div>
+            </p>
+
+            <p>
+                <label>
+                    <uimessage code="Ankle reflexes" />
+                </label>
+                <div class="two-columns indented">
+                    <div>
+                        <label>
+                            <uimessage code="Left" />
+                        </label>
+                        <!-- obs conceptId="CIEL:x" style="x"/ -->
+                    </div>
+                    <div>
+                        <label>
+                            <uimessage code="Right" />
+                        </label>
+                        <!-- obs conceptId="CIEL:x" style="x"/ -->
+                    </div>
+                </div>
+            </p>
 
         </div>
     </section>
@@ -151,16 +234,39 @@
     <section id="vision" sectionTag="fieldset" headerTag="legend" headerStyle="title"
              headerCode="Vision exam">
         <div class="section-container">
-            <div class="one-line">
+            <p>
                 <label>
                     <uimessage code="Visual acuity" />
                 </label>
-                <br/>
-                <div class="indented">
-                    <obs conceptId="CIEL:160349" labelText="Left eye:   20/" /><br/>
-                    <obs conceptId="CIEL:160350" labelText="Right eye:  20/" />
+                <div class="two-columns indented">
+                    <div>
+                        <obs conceptId="CIEL:160349" labelText="Left eye:   20/" />
+                    </div>
+                    <div>
+                        <obs conceptId="CIEL:160350" labelText="Right eye:  20/" />
+                    </div>
                 </div>
-            </div>
+            </p>
+
+            <p>
+                <label>
+                    <uimessage code="Color blindness screen (Ishihara test)" />
+                </label>
+                <div class="two-columns indented">
+                    <div>
+                        <label>
+                            <uimessage code="Left" />
+                        </label>
+                        <!-- obs conceptId="CIEL:x" / -->
+                    </div>
+                    <div>
+                        <label>
+                            <uimessage code="Right" />
+                        </label>
+                        <!-- obs conceptId="CIEL:x" / -->
+                    </div>
+                </div>
+            </p>
         </div>
     </section>
 
