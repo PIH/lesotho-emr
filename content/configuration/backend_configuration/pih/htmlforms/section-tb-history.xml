@@ -106,9 +106,19 @@
     </ifMode>
 
     <ifMode mode="VIEW" include="false">
-        <h1>
-            <uimessage code="TB Baseline History"/>
-        </h1>
+        <!-- For intake only -->
+        <includeIf velocityTest="$encounter.encounterType.uuid == 'f48a79ff-d0ea-4ee2-8c4b-71b4a6e6ebe8' ">
+            <h1>
+                <uimessage code="TB Baseline History"/>
+            </h1>
+        </includeIf>
+
+        <!-- For followup only -->
+        <includeIf velocityTest="$encounter.encounterType.uuid == '131e3b40-bdbb-4b6f-bcb6-ab899b8a0f48' ">
+            <h1>
+                <uimessage code="TB Follow-up Chart"/>
+            </h1>
+        </includeIf>
     </ifMode>
 
     <!-- Program enrollment -->
@@ -123,361 +133,375 @@
         </div>
     </section>
 
-    <section id="complaint" sectionTag="fieldset" headerTag="legend" headerStyle="title"
-             headerCode="pihcore.history.presentingHistory.title">
-        <div class="section-container">
-            <p>
-                <label>
-                    detail symptoms, onset, duration,
-                    progression, aggravating and relieving factors, attempted therapies including
-                    traditional medicines
-                </label>
-                <obs conceptId="PIH:PRESENTING HISTORY" style="textarea" rows="10" id="presenting-history"/>
-            </p>
-        </div>
-    </section>
-
-    <section id="patient-history" sectionTag="fieldset" headerTag="legend" headerStyle="title"
-             headerCode="Past medical history">
-        <div class="section-container">
-
-            <h4>
-                <uimessage code="allergyui.allergies"/>
-            </h4>
-            <label>
-                Enter allergies on the patient dashboard or build allergy entry widget for htmlforms.
-            </label>
-            <subform path="configuration/pih/subforms/allergies-table.xml"/>
-            <br/>
-
-            <h3>
-                <label>
-                    <uimessage code="Confirmed HIV serostatus" />
-
-                </label>
-            </h3>
-            <!-- HIV test -->
-            <div class="two-columns side-by-side">
-                <div>
-                    <obs id="hiv-test-q"
-                         conceptId="CIEL:159427" style="radio"
-                         answerConceptIds="CIEL:703,CIEL:664,CIEL:1067" >
-                        <controls>
-                            <when value="CIEL:703" thenDisplay="#hiv-test-results" />
-                        </controls>
-                    </obs>
-                </div>
-                <div>
-                    <!-- Past HIV tests:  RT, VL quant (CIEL:856), CD4 (CIEL:5497) -->
-                    <includeIf velocityTest="($fn.latestObs('CIEL:163722')) || ($fn.latestObs('CIEL:856')) || ($fn.latestObs('CIEL:5497')) || ($fn.latestObs('CIEL:159427')) ">
-                        <br />
-                        <br />
-                        <i style="color:#BBBBBB">
-                            <!-- Rapid test -->
-                            <includeIf velocityTest="$fn.latestObs('CIEL:163722')">
-                                <label>
-                                    <uimessage code="pihcore.lab.lastHivRT" />
-                                    :
-                                </label>
-                                <lookup complexExpression="$fn.latestObs('CIEL:163722').valueCoded.name" />
-                                (
-                                <lookup expression="fn.latestObs('CIEL:163722').obsDatetime" />
-                                )
-                                <br />
-                            </includeIf>
-                            <!-- Viral load -->
-                            <includeIf velocityTest="$fn.latestObs('CIEL:856')">
-                                <label>
-                                    <uimessage code="pihcore.lab.lastHivVL" />
-                                    :
-                                </label>
-                                <lookup complexExpression="$fn.latestObs('CIEL:856').valueNumeric" />
-                                (
-                                <lookup expression="fn.latestObs('CIEL:856').obsDatetime" />
-                                )
-                                <br />
-                            </includeIf>
-                            <!-- CD4 count -->
-                            <includeIf velocityTest="$fn.latestObs('CIEL:5497')">
-                                <label>
-                                    <uimessage code="pihcore.lab.lastCD4" />
-                                    :
-                                </label>
-                                <lookup complexExpression="$fn.latestObs('CIEL:5497').valueNumeric" />
-                                (
-                                <lookup expression="fn.latestObs('CIEL:5497').obsDatetime" />
-                                )
-                            </includeIf>
-                            <!-- Generic HIV test question -->
-                            <includeIf velocityTest="$fn.latestObs('CIEL:159427')">
-                                <label>
-                                    <uimessage code="pihcore.lab.lastHIVtest" />
-                                    :
-                                </label>
-                                <lookup complexExpression="$fn.latestObs('CIEL:159427').valueCoded.name" />
-                                (
-                                <lookup expression="fn.latestObs('CIEL:159427').obsDatetime" />
-                                )
-                            </includeIf>
-                        </i>
-                    </includeIf>
-                </div>
+    <!-- For followup only -->
+    <includeIf velocityTest="$encounter.encounterType.uuid == '131e3b40-bdbb-4b6f-bcb6-ab899b8a0f48' ">
+        <section id="visitReason" sectionTag="fieldset" headerTag="legend" headerStyle="title"
+                 headerCode="Reason for visit">
+            <div class="section-container">
+                <p>
+                    <obs conceptId="CIEL:160430" style="textarea" id="visit-reason"/>
+                </p>
             </div>
-            <br />
+        </section>
+    </includeIf>
 
-            <div id="hiv-test-results" class="side-by-side">
+    <!-- For intake only (not followup) -->
+    <includeIf velocityTest="$encounter.encounterType.uuid == 'f48a79ff-d0ea-4ee2-8c4b-71b4a6e6ebe8' ">
+        <section id="complaint" sectionTag="fieldset" headerTag="legend" headerStyle="title"
+                 headerCode="pihcore.history.presentingHistory.title">
+            <div class="section-container">
+                <p>
+                    <label>
+                        detail symptoms, onset, duration,
+                        progression, aggravating and relieving factors, attempted therapies including
+                        traditional medicines
+                    </label>
+                    <obs conceptId="PIH:PRESENTING HISTORY" style="textarea" rows="10" id="presenting-history"/>
+                </p>
+            </div>
+        </section>
+
+        <section id="patient-history" sectionTag="fieldset" headerTag="legend" headerStyle="title"
+                 headerCode="Past medical history">
+            <div class="section-container">
+
+                <h4>
+                    <uimessage code="allergyui.allergies"/>
+                </h4>
                 <label>
-                    <i>
-                        For HIV diagnosis, CD4 count, ARV initiation; if date is not known exactly, use the first day of
-                        the month; if month unknown, use July.
-                    </i>
+                    Enter allergies on the patient dashboard or build allergy entry widget for htmlforms.
                 </label>
-                <div>
-                    <p class="small-input">
-                        <obs conceptId="CIEL:160082" labelCode="Diagnosis date" size="10" id="hiv-test-date"/>
-                    </p>
-                </div>
+                <subform path="configuration/pih/subforms/allergies-table.xml"/>
+                <br/>
 
-                <div class="two-columns">
+                <h3>
+                    <label>
+                        <uimessage code="Confirmed HIV serostatus" />
+
+                    </label>
+                </h3>
+                <!-- HIV test -->
+                <div class="two-columns side-by-side">
                     <div>
-                        <label>
-                            <uimessage code="Last CD4 count"/>
-                        </label>
-                        <span class="small">
-                            <obs conceptId="CIEL:5497" showUnits="true" unitsCssClass="append-to-value"/>
-                        </span>
-                        <br/>
-                        <obs conceptId="CIEL:163544" style="checkbox"
-                             answerConceptId="CIEL:1067"/>
-                        <br/>
-                        <obs conceptId="CIEL:159376" labelCode="Date of CD4"/>
+                        <obs id="hiv-test-q"
+                             conceptId="CIEL:159427" style="radio"
+                             answerConceptIds="CIEL:703,CIEL:664,CIEL:1067" >
+                            <controls>
+                                <when value="CIEL:703" thenDisplay="#hiv-test-results" />
+                            </controls>
+                        </obs>
+                    </div>
+                    <div>
+                        <!-- Past HIV tests:  RT, VL quant (CIEL:856), CD4 (CIEL:5497) -->
+                        <includeIf velocityTest="($fn.latestObs('CIEL:163722')) || ($fn.latestObs('CIEL:856')) || ($fn.latestObs('CIEL:5497')) || ($fn.latestObs('CIEL:159427')) ">
+                            <br />
+                            <br />
+                            <i style="color:#BBBBBB">
+                                <!-- Rapid test -->
+                                <includeIf velocityTest="$fn.latestObs('CIEL:163722')">
+                                    <label>
+                                        <uimessage code="pihcore.lab.lastHivRT" />
+                                        :
+                                    </label>
+                                    <lookup complexExpression="$fn.latestObs('CIEL:163722').valueCoded.name" />
+                                    (
+                                    <lookup expression="fn.latestObs('CIEL:163722').obsDatetime" />
+                                    )
+                                    <br />
+                                </includeIf>
+                                <!-- Viral load -->
+                                <includeIf velocityTest="$fn.latestObs('CIEL:856')">
+                                    <label>
+                                        <uimessage code="pihcore.lab.lastHivVL" />
+                                        :
+                                    </label>
+                                    <lookup complexExpression="$fn.latestObs('CIEL:856').valueNumeric" />
+                                    (
+                                    <lookup expression="fn.latestObs('CIEL:856').obsDatetime" />
+                                    )
+                                    <br />
+                                </includeIf>
+                                <!-- CD4 count -->
+                                <includeIf velocityTest="$fn.latestObs('CIEL:5497')">
+                                    <label>
+                                        <uimessage code="pihcore.lab.lastCD4" />
+                                        :
+                                    </label>
+                                    <lookup complexExpression="$fn.latestObs('CIEL:5497').valueNumeric" />
+                                    (
+                                    <lookup expression="fn.latestObs('CIEL:5497').obsDatetime" />
+                                    )
+                                </includeIf>
+                                <!-- Generic HIV test question -->
+                                <includeIf velocityTest="$fn.latestObs('CIEL:159427')">
+                                    <label>
+                                        <uimessage code="pihcore.lab.lastHIVtest" />
+                                        :
+                                    </label>
+                                    <lookup complexExpression="$fn.latestObs('CIEL:159427').valueCoded.name" />
+                                    (
+                                    <lookup expression="fn.latestObs('CIEL:159427').obsDatetime" />
+                                    )
+                                </includeIf>
+                            </i>
+                        </includeIf>
+                    </div>
+                </div>
+                <br />
+
+                <div id="hiv-test-results" class="side-by-side">
+                    <label>
+                        <i>
+                            For HIV diagnosis, CD4 count, ARV initiation; if date is not known exactly, use the first day of
+                            the month; if month unknown, use July.
+                        </i>
+                    </label>
+                    <div>
+                        <p class="small-input">
+                            <obs conceptId="CIEL:160082" labelCode="Diagnosis date" size="10" id="hiv-test-date"/>
+                        </p>
                     </div>
 
-                    <div>
-                        <label>
-                            <uimessage code="Last RNA viral load"/>
-                        </label>
-                        <obsgroup groupingConceptId="PIH:15124" showIfEmpty="false">
+                    <div class="two-columns">
+                        <div>
+                            <label>
+                                <uimessage code="Last CD4 count"/>
+                            </label>
                             <span class="small">
-                                <obs conceptId="CIEL:856" showUnits="true" unitsCssClass="append-to-value"/>
+                                <obs conceptId="CIEL:5497" showUnits="true" unitsCssClass="append-to-value"/>
                             </span>
                             <br/>
-                            <obs conceptId="CIEL:163310" style="checkbox"
+                            <obs conceptId="CIEL:163544" style="checkbox"
                                  answerConceptId="CIEL:1067"/>
                             <br/>
-                            <obs conceptId="CIEL:163281" labelCode="Date of viral load"/>
+                            <obs conceptId="CIEL:159376" labelCode="Date of CD4"/>
+                        </div>
+
+                        <div>
+                            <label>
+                                <uimessage code="Last RNA viral load"/>
+                            </label>
+                            <obsgroup groupingConceptId="PIH:15124" showIfEmpty="false">
+                                <span class="small">
+                                    <obs conceptId="CIEL:856" showUnits="true" unitsCssClass="append-to-value"/>
+                                </span>
+                                <br/>
+                                <obs conceptId="CIEL:163310" style="checkbox"
+                                     answerConceptId="CIEL:1067"/>
+                                <br/>
+                                <obs conceptId="CIEL:163281" labelCode="Date of viral load"/>
+                            </obsgroup>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="side-by-side">
+                    <br />
+                    <label>
+                        <uimessage code="Currently taking ART" />
+                    </label>
+                    <obs id="on-arv" conceptId="CIEL:160119" style="radio" answerConceptIds="CIEL:1065,CIEL:1066,CIEL:1067">
+                        <controls>
+                            <when value="CIEL:1065" thenDisplay="#art-startdate" />
+                        </controls>
+                    </obs>
+                    <div id="art-startdate" class="two-columns">
+                        <div>
+                            <p class="date-one-line">
+                                <label>
+                                    <uimessage code="Date of ART initiation" />
+                                </label>
+                                <obs conceptId="CIEL:159599" />
+                            </p>
+                            <p class="side-by-side">
+                                <obs conceptId="PIH:21925" style="radio"
+                                     answerConceptIds="CIEL:1065,CIEL:1066"
+                                     answerCodes="known,estimated" />
+                            </p>
+                        </div>
+                        <div>
+                            <label>
+                                <uimessage code="Current ART regimen" />
+                            </label>
+                            <obs conceptId="CIEL:163322" size="35" />
+                            <br/>
+
+                            <p>
+                                <label>
+                                    <uimessage code="HIV number (text or numeric?)" />
+                                </label>
+                                <!-- ToDo:  Is HIV number text or numeric? -->
+                                <obs conceptId="CIEL:164402" size="10" />
+                            </p>
+                        </div>
+                    </div>
+                </p>
+
+                <br/>
+                <h4>
+                    <uimessage code="Co-morbidities"/>
+                </h4>
+                <pastMedicalHistoryCheckbox concept="PIH:DIABETES" label="Diabetes (type I or II)"/>
+                <pastMedicalHistoryCheckbox concept="PIH:HYPERTENSION" label="pihcore.medicalhistory.hypertension"/>
+                <pastMedicalHistoryCheckbox concept="PIH:HEART DISEASE" specify="true" class="medicalHistoryText patientHistory" />
+                <pastMedicalHistoryCheckbox concept="CIEL:134337" label="Psychiatric illness" specify="true" class="medicalHistoryText patientHistory" />
+                <pastMedicalHistoryCheckbox concept="PIH:SURGERY" specify="true" class="medicalHistoryText patientHistory"/>
+                <br/>
+
+                <div class="two-columns-without-divs">
+                    <pastMedicalHistoryCheckbox concept="PIH:ASTHMA"/>
+                    <pastMedicalHistoryCheckbox concept="PIH:EPILEPSY"/>
+                    <pastMedicalHistoryCheckbox concept="CIEL:138405" label="pihcore.lab.hiv.title"/>
+                    <pastMedicalHistoryCheckbox concept="PIH:SEXUALLY TRANSMITTED INFECTION" label="pihcore.medicalhistory.sti"
+                                                specify="true" class="medicalHistoryText patientHistory"/>
+                    <pastMedicalHistoryCheckbox concept="CIEL:143849" comment="Congenital malformations"
+                                                specify="true" class="medicalHistoryText patientHistory"/>
+                    <pastMedicalHistoryCheckbox concept="PIH:Traumatic Injury" specify="true" class="medicalHistoryText patientHistory"/>
+                    <pastMedicalHistoryCheckbox concept="PIH:MALNUTRITION"/>
+                    <pastMedicalHistoryCheckbox concept="PIH:MEASLES"/>
+                    <pastMedicalHistoryCheckbox concept="PIH:TUBERCULOSIS"/>
+                    <pastMedicalHistoryCheckbox concept="PIH:VARICELLA"/>
+                    <pastMedicalHistoryCheckbox concept="PIH:Diphtheria"/>
+                    <pastMedicalHistoryCheckbox concept="PIH:ACUTE RHEUMATIC FEVER" label="pihcore.acuteRheumaticFever.abbrev"/>
+                    <pastMedicalHistoryCheckbox concept="CIEL:117703" />
+
+                    <includeIf velocityTest="$patient.gender == 'F' ">
+                        <pastMedicalHistoryCheckbox concept="CIEL:113859" />
+                        <pastMedicalHistoryCheckbox concept="PIH:47" />
+                        <pastMedicalHistoryCheckbox concept="PIH:Eclampsia" />
+                    </includeIf>
+
+                    <pastMedicalHistoryCheckbox concept="PIH:OTHER" code="pihcore.other" specify="true" class="medicalHistoryText patientHistory"/>
+                </div>
+
+                <br/>
+                <h4>Baseline / Home medications</h4>
+                <p>
+                    <obs conceptId="CIEL:162165" style="textarea" />
+                </p>
+            </div>
+        </section>
+
+        <section id="tb-drug-history" sectionTag="fieldset" headerTag="legend" headerStyle="title"
+                 headerCode="TB drug history">
+            <div class="section-container">
+
+                <table>
+                    <thead>
+                        <th>TB drugs taken for more than 2 weeks</th>
+                        <th>Duration</th>
+                    </thead>
+                    <repeat>
+                        <template>
+                            <tr>
+                                <obsgroup groupingConceptId="CIEL:160741" showIfEmpty="false" >
+                                    <td width="30%" id="{toggleName}-drug-name">
+                                        <obs conceptId="CIEL:1282" answerConceptId="{tbDrugId}" style="checkbox"
+                                             toggle="{id: '{toggleName}-tb-drug-duration', style: 'dim'}"/>
+                                    </td>
+                                    <td class="one-line {toggleName}-tb-drug-duration">
+                                        <obs id="tb-drug-duration-{toggleName}" conceptId="CIEL:159368"  />
+                                        <obs id="tb-drug-duration-unit-{toggleName}" conceptId="CIEL:1732" style="radio"
+                                             answerConceptIds="CIEL:1072,CIEL:1073,CIEL:1074,CIEL:1734" />
+                                    </td>
+
+                                </obsgroup>
+                            </tr>
+                        </template>
+                        <render tbDrugId="CIEL:78280" tbDrugName="Isoniazid" toggleName="Isoniazid" />
+                        <render tbDrugId="CIEL:767" tbDrugName="Rifampicin" toggleName="Rifampicin" />
+                        <render tbDrugId="CIEL:83360" tbDrugName="Rifapentine" toggleName="Rifapentine" />
+                        <render tbDrugId="CIEL:75948" tbDrugName="Ethambutol" toggleName="Ethambutol" />
+                        <render tbDrugId="CIEL:82900" tbDrugName="Pyrazinamide" toggleName="Pyrazinamide" />
+                        <render tbDrugId="CIEL:71060" tbDrugName="Amikacin" toggleName="Amikacin" />
+                        <render tbDrugId="CIEL:78385" tbDrugName="Kanamycin" toggleName="Kanamycin" />
+                        <render tbDrugId="CIEL:84360" tbDrugName="Streptomycin" toggleName="Streptomycin" />
+                        <render tbDrugId="CIEL:163143" tbDrugName="Bedaquiline" toggleName="Bedaquiline" />
+                        <render tbDrugId="CIEL:163144" tbDrugName="Delamanid" toggleName="Delamanid" />
+                        <render tbDrugId="CIEL:165505" tbDrugName="Pretomanid" toggleName="Pretomanid" />
+                        <render tbDrugId="CIEL:78788" tbDrugName="Levofloxacin" toggleName="Levofloxacin" />
+                        <render tbDrugId="CIEL:80133" tbDrugName="Moxifloxacin" toggleName="Moxifloxacin" />
+                        <render tbDrugId="CIEL:81022" tbDrugName="Ofloxacin" toggleName="Ofloxacin" />
+                        <render tbDrugId="CIEL:78879" tbDrugName="Linezolid" toggleName="Linezolid" />
+                        <render tbDrugId="CIEL:74123" tbDrugName="Cycloserine" toggleName="Cycloserine" />
+                        <render tbDrugId="CIEL:75976" tbDrugName="Ethionamide" toggleName="Ethionamide" />
+                        <render tbDrugId="CIEL:82772" tbDrugName="Prothionamide" toggleName="Prothionamide" />
+                        <render tbDrugId="CIEL:81457" tbDrugName="Para-Aminosalicylic Acid" toggleName="ParaAminosalicylicAcid" />
+                        <render tbDrugId="CIEL:450" tbDrugName="Amoxicillin/Clavulanate" toggleName="AmoxicillinClavulanate" />
+                        <render tbDrugId="CIEL:73498" tbDrugName="Clarithromycin" toggleName="Clarithromycin" />
+                        <render tbDrugId="CIEL:73581" tbDrugName="Clofazimine" toggleName="Clofazimine" />
+                        <render tbDrugId="CIEL:104315" tbDrugName="Imipenem/Cilastatin" toggleName="ImipenemCilastatin" />
+                        <render tbDrugId="CIEL:79611" tbDrugName="Meropenem" toggleName="Meropenem" />
+                        <render tbDrugId="CIEL:84836" tbDrugName="Terizidone" toggleName="Terizidone"/>
+                        <render tbDrugId="CIEL:5622" tbDrugName="Other" toggleName="other"/>
+
+                    </repeat>
+
+                </table>
+
+            </div>
+        </section>
+
+        <section id="family-history" sectionTag="fieldset" headerTag="legend" headerStyle="title"
+                 headerCode="zl.consultNote.familyHistory.title">
+            <div class="section-container">
+
+                <div id="mdr-contact" class="two-columns">
+                    <p class="side-by-side">
+                        <label>
+                            <uimessage code="Household contact of someone with documented MDR-TB?"/>
+                        </label>
+                        <br/>
+                        <obs id="mdrtb-contact-q" conceptId="PIH:21931"
+                             answerConceptIds="CIEL:1065,CIEL:1066" style="radio">
+                            <controls>
+                                <when value="CIEL:1065" thenDisplay="#tb-contact-info" />
+                            </controls>
+                        </obs>
+                    </p>
+                    <div id="tb-contact-info" class="side-by-side">
+                        <obsgroup groupingConceptId="PIH:21932" showIfEmpty="false">
+                            <strong>
+                                <uimessage code="MDR-TB index case" />
+                            </strong>
+                            <div>
+                                <obs conceptId="CIEL:164352" labelCode="Relationship"/><br/>
+                                <obs conceptId="CIEL:159391" labelCode="DST result" /><br/>
+                                <label>
+                                    <uimessage code="Laboratory name" />
+                                </label>
+                                <obs conceptId="PIH:21809" /><br/>
+                                <obs conceptId="CIEL:160136" labelCode="Treatment regimen" />
+                            </div>
                         </obsgroup>
                     </div>
                 </div>
+
+                <strong>
+                    <uimessage code="Other family history" />
+                </strong>
+                <familyHistoryRelativeCheckboxes concept="PIH:ASTHMA" relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
+                <familyHistoryRelativeCheckboxes concept="PIH:HEART DISEASE" relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
+                <familyHistoryRelativeCheckboxes concept="PIH:DIABETES" relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
+                <familyHistoryRelativeCheckboxes concept="PIH:EPILEPSY" relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
+                <familyHistoryRelativeCheckboxes concept="CIEL:117635" comment="Hémoglobinopathie"
+                                                 relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
+                <familyHistoryRelativeCheckboxes concept="PIH:HYPERTENSION" label="pihcore.medicalhistory.hypertension"
+                                                 relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
+                <familyHistoryRelativeCheckboxes concept="PIH:TUBERCULOSIS" relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
+                <br/>
+                <familyHistoryRelativeCheckboxes id="familyCancer" class="medicalHistoryText famHistory"
+                                                 concept="CIEL:116031" label="Cancer"
+                                                 relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"
+                                                 specify="true"/>
+
+                <br/>
+                <familyHistoryRelativeCheckboxes id="familyOther" class="medicalHistoryText famHistory"
+                                                 concept="PIH:OTHER" code="pihcore.other"
+                                                 relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"
+                                                 specify="true"/>
             </div>
-
-            <p class="side-by-side">
-                <br />
-                <label>
-                    <uimessage code="Currently taking ART" />
-                </label>
-                <obs id="on-arv" conceptId="CIEL:160119" style="radio" answerConceptIds="CIEL:1065,CIEL:1066,CIEL:1067">
-                    <controls>
-                        <when value="CIEL:1065" thenDisplay="#art-startdate" />
-                    </controls>
-                </obs>
-                <div id="art-startdate" class="two-columns">
-                    <div>
-                        <p class="date-one-line">
-                            <label>
-                                <uimessage code="Date of ART initiation" />
-                            </label>
-                            <obs conceptId="CIEL:159599" />
-                        </p>
-                        <p class="side-by-side">
-                            <obs conceptId="PIH:21925" style="radio"
-                                 answerConceptIds="CIEL:1065,CIEL:1066"
-                                 answerCodes="known,estimated" />
-                        </p>
-                    </div>
-                    <div>
-                        <label>
-                            <uimessage code="Current ART regimen" />
-                        </label>
-                        <obs conceptId="CIEL:163322" size="35" />
-                        <br/>
-
-                        <p>
-                            <label>
-                                <uimessage code="HIV number (text or numeric?)" />
-                            </label>
-                            <!-- ToDo:  Is HIV number text or numeric? -->
-                            <obs conceptId="CIEL:164402" size="10" />
-                        </p>
-                    </div>
-                </div>
-            </p>
-
-            <br/>
-            <h4>
-                <uimessage code="Co-morbidities"/>
-            </h4>
-            <pastMedicalHistoryCheckbox concept="PIH:DIABETES" label="Diabetes (type I or II)"/>
-            <pastMedicalHistoryCheckbox concept="PIH:HYPERTENSION" label="pihcore.medicalhistory.hypertension"/>
-            <pastMedicalHistoryCheckbox concept="PIH:HEART DISEASE" specify="true" class="medicalHistoryText patientHistory" />
-            <pastMedicalHistoryCheckbox concept="CIEL:134337" label="Psychiatric illness" specify="true" class="medicalHistoryText patientHistory" />
-            <pastMedicalHistoryCheckbox concept="PIH:SURGERY" specify="true" class="medicalHistoryText patientHistory"/>
-            <br/>
-
-            <div class="two-columns-without-divs">
-                <pastMedicalHistoryCheckbox concept="PIH:ASTHMA"/>
-                <pastMedicalHistoryCheckbox concept="PIH:EPILEPSY"/>
-                <pastMedicalHistoryCheckbox concept="CIEL:138405" label="pihcore.lab.hiv.title"/>
-                <pastMedicalHistoryCheckbox concept="PIH:SEXUALLY TRANSMITTED INFECTION" label="pihcore.medicalhistory.sti"
-                                            specify="true" class="medicalHistoryText patientHistory"/>
-                <pastMedicalHistoryCheckbox concept="CIEL:143849" comment="Congenital malformations"
-                                            specify="true" class="medicalHistoryText patientHistory"/>
-                <pastMedicalHistoryCheckbox concept="PIH:Traumatic Injury" specify="true" class="medicalHistoryText patientHistory"/>
-                <pastMedicalHistoryCheckbox concept="PIH:MALNUTRITION"/>
-                <pastMedicalHistoryCheckbox concept="PIH:MEASLES"/>
-                <pastMedicalHistoryCheckbox concept="PIH:TUBERCULOSIS"/>
-                <pastMedicalHistoryCheckbox concept="PIH:VARICELLA"/>
-                <pastMedicalHistoryCheckbox concept="PIH:Diphtheria"/>
-                <pastMedicalHistoryCheckbox concept="PIH:ACUTE RHEUMATIC FEVER" label="pihcore.acuteRheumaticFever.abbrev"/>
-                <pastMedicalHistoryCheckbox concept="CIEL:117703" />
-
-                <includeIf velocityTest="$patient.gender == 'F' ">
-                    <pastMedicalHistoryCheckbox concept="CIEL:113859" />
-                    <pastMedicalHistoryCheckbox concept="PIH:47" />
-                    <pastMedicalHistoryCheckbox concept="PIH:Eclampsia" />
-                </includeIf>
-
-                <pastMedicalHistoryCheckbox concept="PIH:OTHER" code="pihcore.other" specify="true" class="medicalHistoryText patientHistory"/>
-            </div>
-
-            <br/>
-            <h4>Baseline / Home medications</h4>
-            <p>
-                <obs conceptId="CIEL:162165" style="textarea" />
-            </p>
-        </div>
-    </section>
-
-    <section id="tb-drug-history" sectionTag="fieldset" headerTag="legend" headerStyle="title"
-             headerCode="TB drug history">
-        <div class="section-container">
-
-            <table>
-                <thead>
-                    <th>TB drugs taken for more than 2 weeks</th>
-                    <th>Duration</th>
-                </thead>
-                <repeat>
-                    <template>
-                        <tr>
-                            <obsgroup groupingConceptId="CIEL:160741" showIfEmpty="false" >
-                                <td width="30%" id="{toggleName}-drug-name">
-                                    <obs conceptId="CIEL:1282" answerConceptId="{tbDrugId}" style="checkbox"
-                                         toggle="{id: '{toggleName}-tb-drug-duration', style: 'dim'}"/>
-                                </td>
-                                <td class="one-line {toggleName}-tb-drug-duration">
-                                    <obs id="tb-drug-duration-{toggleName}" conceptId="CIEL:159368"  />
-                                    <obs id="tb-drug-duration-unit-{toggleName}" conceptId="CIEL:1732" style="radio"
-                                         answerConceptIds="CIEL:1072,CIEL:1073,CIEL:1074,CIEL:1734" />
-                                </td>
-
-                            </obsgroup>
-                        </tr>
-                    </template>
-                    <render tbDrugId="CIEL:78280" tbDrugName="Isoniazid" toggleName="Isoniazid" />
-                    <render tbDrugId="CIEL:767" tbDrugName="Rifampicin" toggleName="Rifampicin" />
-                    <render tbDrugId="CIEL:83360" tbDrugName="Rifapentine" toggleName="Rifapentine" />
-                    <render tbDrugId="CIEL:75948" tbDrugName="Ethambutol" toggleName="Ethambutol" />
-                    <render tbDrugId="CIEL:82900" tbDrugName="Pyrazinamide" toggleName="Pyrazinamide" />
-                    <render tbDrugId="CIEL:71060" tbDrugName="Amikacin" toggleName="Amikacin" />
-                    <render tbDrugId="CIEL:78385" tbDrugName="Kanamycin" toggleName="Kanamycin" />
-                    <render tbDrugId="CIEL:84360" tbDrugName="Streptomycin" toggleName="Streptomycin" />
-                    <render tbDrugId="CIEL:163143" tbDrugName="Bedaquiline" toggleName="Bedaquiline" />
-                    <render tbDrugId="CIEL:163144" tbDrugName="Delamanid" toggleName="Delamanid" />
-                    <render tbDrugId="CIEL:165505" tbDrugName="Pretomanid" toggleName="Pretomanid" />
-                    <render tbDrugId="CIEL:78788" tbDrugName="Levofloxacin" toggleName="Levofloxacin" />
-                    <render tbDrugId="CIEL:80133" tbDrugName="Moxifloxacin" toggleName="Moxifloxacin" />
-                    <render tbDrugId="CIEL:81022" tbDrugName="Ofloxacin" toggleName="Ofloxacin" />
-                    <render tbDrugId="CIEL:78879" tbDrugName="Linezolid" toggleName="Linezolid" />
-                    <render tbDrugId="CIEL:74123" tbDrugName="Cycloserine" toggleName="Cycloserine" />
-                    <render tbDrugId="CIEL:75976" tbDrugName="Ethionamide" toggleName="Ethionamide" />
-                    <render tbDrugId="CIEL:82772" tbDrugName="Prothionamide" toggleName="Prothionamide" />
-                    <render tbDrugId="CIEL:81457" tbDrugName="Para-Aminosalicylic Acid" toggleName="ParaAminosalicylicAcid" />
-                    <render tbDrugId="CIEL:450" tbDrugName="Amoxicillin/Clavulanate" toggleName="AmoxicillinClavulanate" />
-                    <render tbDrugId="CIEL:73498" tbDrugName="Clarithromycin" toggleName="Clarithromycin" />
-                    <render tbDrugId="CIEL:73581" tbDrugName="Clofazimine" toggleName="Clofazimine" />
-                    <render tbDrugId="CIEL:104315" tbDrugName="Imipenem/Cilastatin" toggleName="ImipenemCilastatin" />
-                    <render tbDrugId="CIEL:79611" tbDrugName="Meropenem" toggleName="Meropenem" />
-                    <render tbDrugId="CIEL:84836" tbDrugName="Terizidone" toggleName="Terizidone"/>
-                    <render tbDrugId="CIEL:5622" tbDrugName="Other" toggleName="other"/>
-
-                </repeat>
-
-            </table>
-
-        </div>
-    </section>
-
-    <section id="family-history" sectionTag="fieldset" headerTag="legend" headerStyle="title"
-             headerCode="zl.consultNote.familyHistory.title">
-        <div class="section-container">
-
-            <div id="mdr-contact" class="two-columns">
-                <p class="side-by-side">
-                    <label>
-                        <uimessage code="Household contact of someone with documented MDR-TB?"/>
-                    </label>
-                    <br/>
-                    <obs id="mdrtb-contact-q" conceptId="PIH:21931"
-                         answerConceptIds="CIEL:1065,CIEL:1066" style="radio">
-                        <controls>
-                            <when value="CIEL:1065" thenDisplay="#tb-contact-info" />
-                        </controls>
-                    </obs>
-                </p>
-                <div id="tb-contact-info" class="side-by-side">
-                    <obsgroup groupingConceptId="PIH:21932" showIfEmpty="false">
-                        <strong>
-                            <uimessage code="MDR-TB index case" />
-                        </strong>
-                        <div>
-                            <obs conceptId="CIEL:164352" labelCode="Relationship"/><br/>
-                            <obs conceptId="CIEL:159391" labelCode="DST result" /><br/>
-                            <label>
-                                <uimessage code="Laboratory name" />
-                            </label>
-                            <obs conceptId="PIH:21809" /><br/>
-                            <obs conceptId="CIEL:160136" labelCode="Treatment regimen" />
-                        </div>
-                    </obsgroup>
-                </div>
-            </div>
-
-            <strong>
-                <uimessage code="Other family history" />
-            </strong>
-            <familyHistoryRelativeCheckboxes concept="PIH:ASTHMA" relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
-            <familyHistoryRelativeCheckboxes concept="PIH:HEART DISEASE" relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
-            <familyHistoryRelativeCheckboxes concept="PIH:DIABETES" relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
-            <familyHistoryRelativeCheckboxes concept="PIH:EPILEPSY" relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
-            <familyHistoryRelativeCheckboxes concept="CIEL:117635" comment="Hémoglobinopathie"
-                                             relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
-            <familyHistoryRelativeCheckboxes concept="PIH:HYPERTENSION" label="pihcore.medicalhistory.hypertension"
-                                             relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
-            <familyHistoryRelativeCheckboxes concept="PIH:TUBERCULOSIS" relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"/>
-            <br/>
-            <familyHistoryRelativeCheckboxes id="familyCancer" class="medicalHistoryText famHistory"
-                                             concept="CIEL:116031" label="Cancer"
-                                             relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"
-                                             specify="true"/>
-
-            <br/>
-            <familyHistoryRelativeCheckboxes id="familyOther" class="medicalHistoryText famHistory"
-                                             concept="PIH:OTHER" code="pihcore.other"
-                                             relatives="PIH:FATHER,PIH:MOTHER,PIH:SIBLING,PIH:OTHER"
-                                             specify="true"/>
-        </div>
-    </section>
+        </section>
 
         <section id="social-history" sectionTag="fieldset" headerTag="legend" headerStyle="title"
                  headerCode="pihcore.ncd.social.history.title">
@@ -531,8 +555,8 @@
                         </p>
                     </div>
                     <div id="amt-alcohol" class="one-line">
-                            <label>Standard alcoholic drinks per week</label>
-                            <obs conceptId="PIH:21868"/>
+                        <label>Standard alcoholic drinks per week</label>
+                        <obs conceptId="PIH:21868"/>
                     </div>
                 </div>
 
@@ -573,7 +597,7 @@
                             <br/>
                             <label>
                                 <i>
-                                20 cigarettes per day x 1 year = 1 pack year
+                                    20 cigarettes per day x 1 year = 1 pack year
                                 </i>
                             </label>
                         </p>
@@ -621,6 +645,7 @@
                 </div>
             </div>
         </section>
+    </includeIf>
 
     <section id="vital-signs" sectionTag="fieldset" headerTag="legend" headerStyle="title"
              headerCode="mirebalais.task.vitals.label">
