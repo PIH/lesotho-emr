@@ -43,6 +43,7 @@
   "extraIdentifierTypes": [
     "${patientIdentifierType.mdrtbId.uuid}",
     "${patientIdentifierType.nationalId.uuid}",
-    "${patientIdentifierType.dstbId.uuid}"
+    "${patientIdentifierType.dstbId.uuid}",
+    "${patientIdentifierType.hivNumber.uuid}"
   ]
 }

@@ -325,14 +325,6 @@
                             </label>
                             <obs conceptId="CIEL:163322" size="35" />
                             <br/>
-
-                            <p>
-                                <label>
-                                    <uimessage code="HIV number (text or numeric?)" />
-                                </label>
-                                <!-- ToDo:  Is HIV number text or numeric? -->
-                                <obs conceptId="CIEL:164402" size="10" />
-                            </p>
                         </div>
                     </div>
                 </p>
