@@ -18,6 +18,7 @@
     "programs",
     "radiology",
     "systemAdministration",
+    "vaccination",
     "visitManagement",
     "visitNote"
   ],

@@ -434,6 +434,75 @@
             </div>
         </section>
 
+        <section id="household-contacts" sectionTag="fieldset" headerTag="legend" headerStyle="title" headerCode="Household contacts">
+            <div class="section-container">
+                <table id="household-contacts-table">
+                    <tr>
+                        <th><uimessage code="ID number"/></th>
+                        <th><uimessage code="Gender"/></th>
+                        <th><uimessage code="Age (years)"/></th>
+                        <th><uimessage code="WHO symptom screen"/></th>
+                        <th><uimessage code="GeneXpert &lt;br /&gt;performed"/></th>
+                        <th><uimessage code="GeneXpert results"/></th>
+                    </tr>
+                    <tr>
+                        <td colspan="3">
+                        </td>
+                        <td>
+                            <div class="small">
+                                <i>Positive for ANY symptom:&lt;br /&gt;
+                                    cough, fever, weight loss, or night sweats</i>
+                            </div>
+                        </td>
+                        <td colspan="2">
+                        </td>
+                    </tr>
+
+                    <repeat with="['1'],['2'],['3'],['4'],['5']">
+                        <tr>
+                            <!-- TB household contact construct -->
+                            <obsgroup groupingConceptId="PIH:21958" showIfEmpty="false">
+                                <td>
+                                    <obs conceptId="PIH:13173" size="10"/> <!-- Identification number -->
+                                </td>
+                                <td>
+                                    <div class="side-by-side small">
+                                        <obs conceptId="PIH:2845" style="radio"
+                                             answerConceptIds="CIEL:1534,CIEL:1535"
+                                             answerSeparator="&lt;br /&gt;"/> <!-- Gender -->
+                                    </div>
+                                </td>
+                                <td>
+                                    <obs conceptId="PIH:3467" size="3"/> <!-- Age (years) -->
+                                </td>
+                                <td>
+                                    <div class="side-by-side small">
+                                        <obs conceptId="CIEL:160108" style="radio"
+                                             answerConceptIds="CIEL:703,CIEL:664"
+                                             answerSeparator="&lt;br /&gt;"/> <!-- TB screening result -->
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="side-by-side small">
+                                        <obs conceptId="PIH:21959" style="radio"
+                                             answerConceptIds="CIEL:1065,CIEL:1066" answerCodes="yes,no"
+                                             answerSeparator="&lt;br /&gt;"/> <!-- GeneXpert performed -->
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="side-by-side small">
+                                        <obs conceptId="CIEL:162202" style="radio"
+                                             answerConceptIds="CIEL:1301,CIEL:1302,CIEL:1138"
+                                             answerSeparator="&lt;br /&gt;" /> <!-- GeneXpert result -->
+                                    </div>
+                                </td>
+                            </obsgroup>
+                        </tr>
+                    </repeat>
+                </table>
+            </div>
+        </section>
+
         <section id="family-history" sectionTag="fieldset" headerTag="legend" headerStyle="title"
                  headerCode="zl.consultNote.familyHistory.title">
             <div class="section-container">
