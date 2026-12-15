@@ -168,55 +168,15 @@
         </section>
     </includeIf>
 
-    <section id="radiology-orders" sectionTag="fieldset" headerTag="legend" headerStyle="title"
-             headerCode="pihcore.rad_order.title">
-        <div class="section-container">
-            <div class="two-columns-without-divs">
-                <strong>X-ray</strong>
-                <br/>
-
-                <repeat with="['Chest 1 view','Chest'],
-                                  ['Abdomen 1 view','Abdominal'],
-                                  ['Skull 2 views','Skull'],
-                                  ['Other bone','Other bone'],
-                                  ['Dental','Dental']">
-
-                    <obs conceptId="PIH:Radiology image ordered"
-                         answerConceptId="PIH:{0} (XRay)"
-                         answerLabel="{1}"
-                         style="checkbox"/>
-                </repeat>
-
-                <obs conceptId="PIH:Radiology image ordered"
-                     answerConceptId="PIH:Other (XRay)" answerLabel="Other (XRay)"
-                     style="checkbox"
-                     showCommentField="true" commentFieldLabel=""/>
-
-                <strong>Ultrasound</strong>
-                <br/>
-                <repeat with="['Abdomen (US)','Abdominal'],
-                                  ['Transthoracic echocardiogram','Cardiac'],
-                                  ['Obstetric (US)','Obstetric'],
-                                  ['Soft tissue (US)','Soft tissue'],
-                                  ['FAST (US)','FAST']">
-
-                    <obs conceptId="PIH:Radiology image ordered"
-                         answerConceptId="PIH:{0}"
-                         answerLabel="{1}"
-                         style="checkbox"/>
-                </repeat>
-
-                <obs conceptId="PIH:Radiology image ordered"
-                     answerConceptId="PIH:Other (US)" answerLabel="Other (XRay)"
-                     style="checkbox"
-                     showCommentField="true" commentFieldLabel=""/>
-            </div>
-        </div>
-    </section>
-
     <section id="test-orders" sectionTag="fieldset" headerTag="legend" headerStyle="title" headerCode="pihcore.lab.lab_tests.title">
         <div class="section-container">
             <pihLabOrder />
+        </div>
+    </section>
+
+    <section id="radiology-orders" sectionTag="fieldset" headerTag="legend" headerStyle="title" headerCode="pihcore.rad_order.title">
+        <div class="section-container">
+            <subform path="configuration/pih/subforms/radiology-order-widget.xml"/>
         </div>
     </section>
 

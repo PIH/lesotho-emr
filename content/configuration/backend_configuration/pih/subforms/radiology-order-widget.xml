@@ -1,0 +1,80 @@
+<div id="radiology-order-widget">
+    <!--
+        Radiology test orders, rendered as checkboxes (see pih/scripts/global/renderOrderWidgetAsCheckboxes.js),
+        with a Routine / STAT radio choice per test.
+        Checking a test creates a Radiology Test Order; unchecking a previously-ordered test discontinues it.
+        Urgency can only be chosen when the order is created: for an existing order it is shown read-only
+        (to change it, uncheck/save to discontinue, then order again).
+        To add another test, add an <option> to the concept orderProperty (concept must be class Radiology/Imaging Procedure).
+    -->
+    <script type="text/javascript">
+        function renderRadiologyOrderWidget(config) {
+            renderOrderWidgetAsCheckboxes(config);
+
+            var urgencyLabels = { 'ROUTINE': 'Routine', 'STAT': 'STAT' };
+            var $orderSection = jq('#' + config.fieldName).find('.orderwidget-order-section');
+            var $rows = $orderSection.children('div').slice(-config.concepts.length);
+
+            config.concepts.forEach(function(concept, conceptIndex) {
+                var fieldIndex = conceptIndex + 1;
+                var $row = $rows.eq(conceptIndex);
+
+                var previousOrder = null;
+                config.history.forEach(function(order) {
+                    if (order.encounterId === config.encounterId &amp;&amp; order.concept.value === concept.conceptId) {
+                        previousOrder = order;
+                    }
+                });
+                var previousUrgency = (previousOrder &amp;&amp; previousOrder.urgency) ? previousOrder.urgency.value : null;
+
+                if (config.mode === 'VIEW') {
+                    if (previousUrgency) {
+                        $row.append(' (' + (urgencyLabels[previousUrgency] || previousUrgency) + ')');
+                    }
+                    return;
+                }
+
+                var $urgencyInput = jq('#' + config.widgets.urgency + '_' + fieldIndex);
+                var radioName = config.fieldName + '_urgency_choice_' + fieldIndex;
+                var $radios = jq('<span class="radiology-urgency" style="margin-left: 20px;"></span>');
+
+                ['ROUTINE', 'STAT'].forEach(function(urgency) {
+                    var radioId = radioName + '_' + urgency;
+                    var $radio = jq('<input type="radio"/>').attr({ id: radioId, name: radioName, value: urgency });
+                    $radio.prop('checked', urgency === (previousUrgency || 'ROUTINE'));
+                    if (previousOrder) {
+                        $radio.prop('disabled', true);
+                    }
+                    $radio.change(function() {
+                        $urgencyInput.val(jq(this).val());
+                    });
+                    $radios.append($radio).append(jq('<label style="display: inline; margin: 0 10px 0 3px;"></label>').attr('for', radioId).text(urgencyLabels[urgency]));
+                });
+
+                $urgencyInput.val(previousUrgency || 'ROUTINE');
+                $row.append($radios);
+            });
+        }
+    </script>
+
+    <order orderType="5a3a8d2e-97c3-4797-a6a8-5417e6e699ec" onLoadFunction="renderRadiologyOrderWidget">
+        <orderTemplate>
+            <div style="display:none;">
+                <orderProperty name="action">
+                    <option value="NEW"/>
+                    <option value="DISCONTINUE"/>
+                </orderProperty>
+                <orderProperty name="urgency">
+                    <option value="ROUTINE"/>
+                    <option value="STAT"/>
+                </orderProperty>
+                <orderProperty name="previousOrder"/>
+                <orderProperty name="careSetting" value="OUTPATIENT"/>
+                <orderProperty name="concept" label="">
+                    <!-- PIH:7721 X-ray of chest, 1 view -->
+                    <option value="fc6de1c0-1a36-11e2-a310-aa00f871a3e1" label="Chest X-ray, 1 view" />
+                </orderProperty>
+            </div>
+        </orderTemplate>
+    </order>
+</div>
