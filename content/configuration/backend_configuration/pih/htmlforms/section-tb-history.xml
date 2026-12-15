@@ -458,7 +458,7 @@
                         </td>
                     </tr>
 
-                    <repeat with="['1'],['2'],['3'],['4'],['5']">
+                    <repeat with="['1'],['2'],['3'],['4'],['5'],['6'],['7']">
                         <tr>
                             <!-- TB household contact construct -->
                             <obsgroup groupingConceptId="PIH:21958" showIfEmpty="false">
