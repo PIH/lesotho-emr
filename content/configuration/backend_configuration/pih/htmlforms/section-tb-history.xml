@@ -169,7 +169,7 @@
                     <uimessage code="allergyui.allergies"/>
                 </h4>
                 <label>
-                    Enter allergies on the patient dashboard or build allergy entry widget for htmlforms.
+                    <i>Add or change allergies in the Allergy widget on the patient dashboard</i>
                 </label>
                 <subform path="configuration/pih/subforms/allergies-table.xml"/>
                 <br/>

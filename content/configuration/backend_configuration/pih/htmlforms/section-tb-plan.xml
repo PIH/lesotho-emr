@@ -82,6 +82,8 @@
                 <render ansId="CIEL:118890" n="Disseminated tuberculosis" />
             </repeat>
 
+            <!-- ToDo: Add site location for extra-pulmonary TB -->
+
             <p>
                 <br/>
                 <label>
@@ -106,7 +108,7 @@
         <div class="section-container">
             <div>
                 <label>
-                    <uimessage code="DR-TB treatment plan" />
+                    <uimessage code="HIV treatment plan" />
                 </label>
                 <obs conceptId="PIH:21955" style="textarea" />
 

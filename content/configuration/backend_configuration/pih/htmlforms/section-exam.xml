@@ -169,23 +169,42 @@
             </p>
 
             <p>
-                <label>
-                    <uimessage code="Subjective symptoms" />
-                </label>
-                <div class="two-columns indented">
-                    <div>
-                        <label>
-                            <uimessage code="Left" />
-                        </label>
-                        <!-- obs conceptId="CIEL:x" style="x"/ -->
-                    </div>
-                    <div>
-                        <label>
-                            <uimessage code="Right" />
-                        </label>
-                        <!-- obs conceptId="CIEL:x" style="x"/ -->
-                    </div>
-                </div>
+                <table class="indented">
+                    <tr>
+                        <th>Subjective symptoms</th>
+                        <th>Left</th>
+                        <th>Right</th>
+                    </tr>
+                    <repeat>
+                        <template>
+                            <tr>
+                                <td>
+                                    <label>
+                                        <uimessage code="{nSymptom}" />
+                                    </label>
+                                </td>
+                                <td>
+                                    <!-- ToDo:  Left
+                                    <obsgroup groupingConceptId="CIEL:170978" showIfEmpty="false"
+                                              hiddenConceptId="CIEL:21964" hiddenAnswer="CIEL:1234">
+                                        <obs conceptId="{aId}" />
+                                    </obsgroup> -->
+                                </td>
+                                <td>
+                                    <!-- ToDo: Right
+                                    <obsgroup groupingConceptId="CIEL:170978" showIfEmpty="false"
+                                              hiddenConceptId="CIEL:21964" hiddenAnswer="CIEL:1235">
+                                        <obs conceptId="{aId}" />
+                                    </obsgroup> -->
+                                </td>
+                            </tr>
+
+                        </template>
+                        <render nSymptom="Pain, aching, or burning in feet, legs"  aId="CIEL:166082" />
+                        <render nSymptom="Pins and needles in feet, legs"  aId="CIEL:170987" />
+                        <render nSymptom="Numbness in feet, legs"  aId="CIEL:170988" />
+                    </repeat>
+                </table>
             </p>
 
             <p>
@@ -193,18 +212,29 @@
                     <uimessage code="Vibration perception" />
                 </label>
                 <div class="two-columns indented">
-                    <div>
-                        <label>
-                            <uimessage code="Left" />
-                        </label>
-                        <!-- obs conceptId="CIEL:x" style="x"/ -->
-                    </div>
-                    <div>
-                        <label>
-                            <uimessage code="Right" />
-                        </label>
-                        <!-- obs conceptId="CIEL:x" style="x"/ -->
-                    </div>
+
+                    <repeat>
+                        <template>
+                            <div>
+                                <p class="side-by-side">
+                                    <label>
+                                        <uimessage code="{side}" />
+                                    </label>
+                                    <!-- ToDo:
+                                    <obsgroup groupingConceptId="??vibration_sense_set" showIfEmpty="false"
+                                              hiddenConceptId="CIEL:21964" hiddenAnswer="{sideId}">
+                                        <obs conceptId="CIEL:170986" style=""radio"
+                                             answerConceptIds="CIEL:170979,CIEL:170980,CIEL:170981,CIEL:170982,CIEL:160737"
+                                             answerCodesXX="normal,mild loss,moderate loss,severe loss,not assessed"
+                                             answerSeparator="&lt;br /&gt;" />
+                                    </obsgroup> -->
+                                </p>
+                            </div>
+
+                        </template>
+                        <render sideId="CIEL:1234" side="Left" />
+                        <render sideId="CIEL:1235" side="Right"/>
+                    </repeat>
                 </div>
             </p>
 
@@ -213,18 +243,29 @@
                     <uimessage code="Ankle reflexes" />
                 </label>
                 <div class="two-columns indented">
-                    <div>
-                        <label>
-                            <uimessage code="Left" />
-                        </label>
-                        <!-- obs conceptId="CIEL:x" style="x"/ -->
-                    </div>
-                    <div>
-                        <label>
-                            <uimessage code="Right" />
-                        </label>
-                        <!-- obs conceptId="CIEL:x" style="x"/ -->
-                    </div>
+
+                    <repeat>
+                        <template>
+                            <div>
+                                <p class="side-by-side">
+                                    <label>
+                                        <uimessage code="{side}" />
+                                    </label>
+                                    <!-- ToDo:
+                                    <obsgroup groupingConceptId="??ankle_reflexes_set" showIfEmpty="false"
+                                              hiddenConceptId="CIEL:21964" hiddenAnswer="{sideId}">
+                                        <obs conceptId="CIEL:603" style=""radio"
+                                             answerConceptIds="CIEL:148727,CIEL:148726,CIEL:1115,CIEL:170983,CIEL:170984,CIEL:160737"
+                                             answerCodesXX="absent,hypoactive,normal deep tendon reflexes,hyperactive,clonus,not assessed"
+                                             answerSeparator="&lt;br /&gt;" />
+                                    </obsgroup> -->
+                                </p>
+                            </div>
+
+                        </template>
+                        <render sideId="CIEL:1234" side="Left" />
+                        <render sideId="CIEL:1235" side="Right"/>
+                    </repeat>
                 </div>
             </p>
 
