@@ -17,6 +17,8 @@
     <section id="tb-clinical-assessment" sectionTag="fieldset" headerTag="legend" headerStyle="title"
              headerCode="Drug resistant tuberculosis">
         <div class="section-container">
+            <!-- For Baseline only -->
+            <includeIf velocityTest="$encounter.encounterType.uuid == 'f48a79ff-d0ea-4ee2-8c4b-71b4a6e6ebe8' ">
             <!-- ToDo:  Add workflow? -->
             <label>
                 <i>
@@ -64,6 +66,12 @@
                 <obs conceptId="PIH:21953" style="radio" id="drConfirmation"
                      answerConceptIds="PIH:21808,CIEL:159392" />
             </p>
+            <!-- ToDo: Add profile of drug resistance -->
+            <p>
+                <label>
+                    Profile of drug resistance
+                </label>
+            </p>
 
             <label>
                 <uimessage code="Disease site and severity" />
@@ -83,6 +91,12 @@
             </repeat>
 
             <!-- ToDo: Add site location for extra-pulmonary TB -->
+            <label>
+                <uimessage code="Site of extrapulmonary TB" />
+            </label>
+            <!-- obs conceptId="PIH:21973" style="textarea" / -->
+
+            </includeIf>
 
             <p>
                 <br/>
@@ -92,13 +106,26 @@
                 <obs conceptId="PIH:21954" style="textarea" />
             </p>
 
-            <p>
-                <label>
-                    <uimessage code="Presumptive end date of treatment" />
-                </label>
-                <obs conceptId="CIEL:159431" />
+            <!-- For Baseline only -->
+            <includeIf velocityTest="$encounter.encounterType.uuid == 'f48a79ff-d0ea-4ee2-8c4b-71b4a6e6ebe8' ">
+                <p>
+                    <label>
+                        <uimessage code="Presumptive end date of treatment" />
+                    </label>
+                    <!-- ToDo: Add concept
+                    <obs conceptId="PIH:21974" / -->
+                </p>
+            </includeIf>
+            <!-- For followup only -->
+            <includeIf velocityTest="$encounter.encounterType.uuid == '131e3b40-bdbb-4b6f-bcb6-ab899b8a0f48' ">
+                <p>
+                    <label>
+                        <uimessage code="Treatment end date" />
+                    </label>
+                    <obs conceptId="CIEL:159431" />
+                </p>
+            </includeIf>
 
-            </p>
 
         </div>
     </section>
@@ -164,8 +191,78 @@
                  headerCode="Adverse events">
             <div class="section-container">
                 <p>
-                    <!-- ToDo  -->
+                    <label>
+                        <b>
+                            <uimessage code="pihcore.adverseEvent"/>?
+                        </b>
+                    </label>
+                    <obsgroup groupingConceptId="PIH:1295">
+                        <obs conceptId="PIH:1297" style="checkbox"
+                             answerConceptId="CIEL:121764"
+                             answerCode="yes" toggle="ae" />
+                    </obsgroup>
                 </p>
+
+                <div id="ae">
+                    <table>
+                        <tr>
+                            <th>
+                                <label>
+                                    <uimessage code="pihcore.adverseEvent"/>
+                                </label>
+                            </th>
+                            <th>
+                                <label>
+                                    Date
+                                </label>
+                            </th>
+                        </tr>
+
+                        <repeat>
+                            <template>
+                                <obsgroup groupingConceptId="PIH:1295">
+                                    <tr>
+                                        <td id="{name}-ae">
+                                            <obs conceptId="PIH:1297"
+                                                 answerConceptId="{concept}"
+                                                 style="checkbox"
+                                                 toggle="{id: '{name}-ae-date', style: 'dim'}" />
+                                        </td>
+                                        <td id="{name}-ae-date">
+                                            <obs conceptId="PIH:1300" />
+                                        </td>
+                                    </tr>
+                                </obsgroup>
+                            </template>
+                            <render concept="CIEL:118983" name="Neuropathy"/>
+                            <render concept="CIEL:136162" name="LacticAcidosis" />
+                            <render concept="CIEL:133473" name="NauseaVomiting" />
+                            <render concept="CIEL:116986" name="Hepatitis" />
+                            <render concept="CIEL:121629" name="Anemia"/>
+                            <render concept="CIEL:136443" name="Jaundice"/>
+                            <render concept="CIEL:512"    name="Rash" />
+                        </repeat>
+                        <repeat>
+                            <template>
+                                <obsgroup groupingConceptId="PIH:1295">
+                                    <tr>
+                                        <td id="{name}-ae">
+                                            <obs conceptId="PIH:1297"
+                                                 answerConceptId="{concept}"
+                                                 style="checkbox"
+                                                 commentFieldCode="zl.pastMedicalHistory.specifyLabel"
+                                                 toggle="{id: '{name}-ae-date', style: 'dim'}" />
+                                        </td>
+                                        <td id="{name}-ae-date">
+                                            <obs conceptId="PIH:1300" />
+                                        </td>
+                                    </tr>
+                                </obsgroup>
+                            </template>
+                            <render concept="CIEL:5622" name="Other" />
+                        </repeat>
+                    </table>
+                </div>
             </div>
         </section>
     </includeIf>
@@ -216,6 +313,7 @@
             </div>
 
             <div>
+                <!-- ToDo: confirm this is wanted on the baseline.  Seems useful -->
                 <p class="narrow">
                     <label>
                         <uimessage code="Next assessment date" />
@@ -223,12 +321,30 @@
                     <obs conceptId="PIH:RETURN VISIT DATE" allowFutureDates="true" allowPastDates="false" id="apptDate"/>
                 </p>
 
-                <p>
-                    <label>
-                        <uimessage code="Reason for next assessment" />
-                    </label>
-                    <!-- obs conceptId="PIH:x" style="radio" / -->
-                </p>
+                <!-- For followup only -->
+                <includeIf velocityTest="$encounter.encounterType.uuid == '131e3b40-bdbb-4b6f-bcb6-ab899b8a0f48' ">
+                    <p class="side-by-side">
+                        <label>
+                            <uimessage code="Reason for next assessment" />
+                        </label>
+                        <br/>
+                        <!-- ToDo:
+                        <obs id="assessment-reasons" conceptId="PIH:21968" style="radio"
+                             answerConceptIds="PIH:21969,PIH:21970,CIEL:5622,PIH:21971,PIH:21972"
+                             answerSeparator="&lt;br /&gt;">
+                            <controls>
+                                <when value="CIEL:5622" thenDisplay="#otherReasonAssessment" />
+                            </controls>
+                        </obs> -->
+                    </p>
+                    <div id="otherReasonAssessment">
+                        <label>
+                            <uimessage code="If other, specify reason" />
+                        </label>
+                        <!-- ToDo:
+                        <obs conceptId="PIH:21967" style="textarea" /> -->
+                    </div>
+                </includeIf>
             </div>
         </div>
 
