@@ -120,9 +120,9 @@ openmrs-docker kol-ci destroy
 
 ## CI and Publishing
 
-CI is handled by GitHub Actions. On every push to `main`, the [Build and deploy](.github/workflows/build-and-deploy.yml) workflow:
+CI is handled by GitHub Actions. On every push to `main`, the [Build and deploy](.github/workflows/build-and-deploy-to-openmrs-jfrog.yml) workflow:
 
-1. Builds and publishes the Maven artifact to [Maven Central](https://central.sonatype.com/artifact/org.pih.openmrs/lesotho-distro) as `org.pih.openmrs:lesotho-distro`.
+1. Builds and publishes the Maven artifact `org.pih.openmrs:lesotho-distro` to the OpenMRS JFrog: snapshots to [`modules-pih-snapshots`](https://openmrs.jfrog.io/artifactory/modules-pih-snapshots/org/pih/openmrs/lesotho-distro/), releases (from the [release workflow](.github/workflows/release-to-openmrs-jfrog.yml)) to [`modules-pih`](https://openmrs.jfrog.io/artifactory/modules-pih/org/pih/openmrs/).
 2. Builds and pushes a multi-platform Docker image (amd64 + arm64) to Docker Hub at [`partnersinhealth/lesotho-emr`](https://hub.docker.com/r/partnersinhealth/lesotho-emr), tagged with both `latest` and the Maven project version.
 
 A separate [Build seeded images](.github/workflows/build-seeded-images.yml) workflow runs nightly and publishes a pre-initialized seed image to Docker Hub as `partnersinhealth/lesotho-emr-seed-lesotho`.
