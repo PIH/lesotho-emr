@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "lib": ["ES2022", "DOM"],
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "paths": {
+      "@playwright/test": ["./node_modules/@playwright/test"],
+      "@pih/pihemr-e2e": ["./node_modules/@pih/pihemr-e2e"],
+      "@pih/pihemr-e2e/*": ["./node_modules/@pih/pihemr-e2e/*"]
+    }
+  },
+  "include": ["**/*.ts"]
+}
