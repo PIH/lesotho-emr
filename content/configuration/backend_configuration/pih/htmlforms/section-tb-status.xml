@@ -1,0 +1,55 @@
+<htmlform formUuid="2a174277-b50a-4e7b-8824-250cc9a38bda"
+          formName="TB Status" formVersion="1.0">
+
+    <ifMode mode="VIEW" include="false">
+        <script type="text/javascript">
+            jq(function() {
+                // handlers for next and submit buttons, see nextAndSubmitButtons.js
+                setUpNextAndSubmitButtons();
+            });
+        </script>
+    </ifMode>
+
+    <ifMode mode="VIEW" include="false">
+        <h1>
+            <uimessage code="TB Follow-up Chart"/>
+        </h1>
+    </ifMode>
+
+    <!-- Program enrollment -->
+    <enrollInProgram programId="MDR-TB Program" locationTag="Program Location" />
+
+    <section id="chiefComplaint" sectionTag="fieldset" headerTag="legend" headerStyle="title"
+             headerCode="pihcore.chiefComplaint.title">
+        <div class="section-container">
+            <p>
+                <obs conceptId="CIEL:160531" style="textarea" id="chief-complaint"/>
+            </p>
+        </div>
+    </section>
+
+    <section id="visitReason" sectionTag="fieldset" headerTag="legend" headerStyle="title"
+             headerCode="Reason for visit">
+        <div class="section-container">
+            <p>
+                <obs conceptId="CIEL:160430" style="textarea" id="visit-reason"/>
+            </p>
+        </div>
+    </section>
+
+    <section id="vital-signs" sectionTag="fieldset" headerTag="legend" headerStyle="title"
+             headerCode="mirebalais.task.vitals.label">
+        <div class="section-container">
+            <subform path="configuration/pih/subforms/vital-signs-widget.xml"/>
+        </div>
+    </section>
+
+    <ifMode mode="VIEW" include="false">
+        <div id="buttons">
+            <button id="next" type="button" class="submitButton confirm right"><uimessage code="emr.next"/><i class="icon-spinner icon-spin icon-2x" style="display: none; margin-left: 10px;"></i></button>
+            <button id="submit" class="submitButton confirm right"><uimessage code="mirebalais.save"/><i class="icon-spinner icon-spin icon-2x" style="display: none; margin-left: 10px;"></i></button>
+            <button id="cancel" type="button" class="cancel"><uimessage code="emr.cancel"/></button>
+        </div>
+    </ifMode>
+
+</htmlform>

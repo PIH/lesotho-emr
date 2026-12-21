@@ -186,14 +186,14 @@
                                 <td>
                                     <!-- ToDo:  Left
                                     <obsgroup groupingConceptId="CIEL:170978" showIfEmpty="false"
-                                              hiddenConceptId="CIEL:21964" hiddenAnswer="CIEL:1234">
+                                              hiddenConceptId="CIEL:160624" hiddenAnswer="CIEL:1234">
                                         <obs conceptId="{aId}" />
                                     </obsgroup> -->
                                 </td>
                                 <td>
                                     <!-- ToDo: Right
                                     <obsgroup groupingConceptId="CIEL:170978" showIfEmpty="false"
-                                              hiddenConceptId="CIEL:21964" hiddenAnswer="CIEL:1235">
+                                              hiddenConceptId="CIEL:160624" hiddenAnswer="CIEL:1235">
                                         <obs conceptId="{aId}" />
                                     </obsgroup> -->
                                 </td>
@@ -221,8 +221,8 @@
                                         <uimessage code="{side}" />
                                     </label>
                                     <!-- ToDo:
-                                    <obsgroup groupingConceptId="??vibration_sense_set" showIfEmpty="false"
-                                              hiddenConceptId="CIEL:21964" hiddenAnswer="{sideId}">
+                                    <obsgroup groupingConceptId="CIEL:170990" showIfEmpty="false"
+                                              hiddenConceptId="CIEL:160624" hiddenAnswer="{sideId}">
                                         <obs conceptId="CIEL:170986" style=""radio"
                                              answerConceptIds="CIEL:170979,CIEL:170980,CIEL:170981,CIEL:170982,CIEL:160737"
                                              answerCodesXX="normal,mild loss,moderate loss,severe loss,not assessed"
@@ -252,8 +252,8 @@
                                         <uimessage code="{side}" />
                                     </label>
                                     <!-- ToDo:
-                                    <obsgroup groupingConceptId="??ankle_reflexes_set" showIfEmpty="false"
-                                              hiddenConceptId="CIEL:21964" hiddenAnswer="{sideId}">
+                                    <obsgroup groupingConceptId="CIEL:170989" showIfEmpty="false"
+                                              hiddenConceptId="CIEL:160624" hiddenAnswer="{sideId}">
                                         <obs conceptId="CIEL:603" style=""radio"
                                              answerConceptIds="CIEL:148727,CIEL:148726,CIEL:1115,CIEL:170983,CIEL:170984,CIEL:160737"
                                              answerCodesXX="absent,hypoactive,normal deep tendon reflexes,hyperactive,clonus,not assessed"
@@ -298,15 +298,21 @@
                         <label>
                             <uimessage code="Left" />
                         </label>
-                        <!-- obs conceptId="CIEL:x" / -->
+                        <obs conceptId="PIH:21975" />
                     </div>
                     <div>
                         <label>
                             <uimessage code="Right" />
                         </label>
-                        <!-- obs conceptId="CIEL:x" / -->
+                        <obs conceptId="PIH:21976" />
                     </div>
                 </div>
+            </p>
+
+            <p>
+                <obs conceptId="CIEL:166441"
+                     labelText="Vision exam comments"
+                     style="textarea" />
             </p>
         </div>
     </section>
