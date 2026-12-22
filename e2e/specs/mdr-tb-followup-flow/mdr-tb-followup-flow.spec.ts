@@ -12,8 +12,6 @@ import { SectionFormPage, VISIT_PAGE_URL, VisitPage, pickEncounterDiagnosis, pro
 // The second test is scenario 7 of the test plan: a follow-up in a new visit for the same patient. It opens blank, saves its own values and leaves the
 // first visit's values unchanged. (A second follow-up in the SAME visit is not offered by the visit page; that is intentional and is a button on the
 // visit page, which this spec does not drive.)
-//
-// DRAFT: first-guess selectors (the same ones as the section specs). Run it and fix what fails, then remove this note.
 
 const SAVE_PLAN = '#buttons input.submitButton';
 

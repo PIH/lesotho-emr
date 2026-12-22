@@ -8,9 +8,6 @@ import { SectionFormPage, VISIT_PAGE_URL, programEnrollments } from '../../pages
 // the chief complaint, the reason for visit and the vital signs (vital-signs-widget.xml), and it enrolls the patient in the MDR-TB program
 // when saved (<enrollInProgram>). It has no History section and no assessment date, facility or month of treatment (F-06, accepted as is).
 //
-// DRAFT: written from the form XML and the LSO-279 test plan; selectors are first guesses (the vitals ones are copied from section-tb-history).
-// Run it and fix what fails, then remove this note.
-//
 // Known behavior from the LSO-279 testing (22 Dec 2026):
 //   Expected behavior (tested as it works today): blood pressure does not compare systolic with diastolic (F-13 in LSO-243); a second follow-up form
 //   in the same visit is not offered, which is intentional.
