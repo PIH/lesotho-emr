@@ -13,7 +13,6 @@ import { SectionFormPage, VISIT_PAGE_URL, addMedication, isoDate, pickDate } fro
 //   Baseline only:  bacteriological confirmation, drug resistance and its profile, disease site, site of extrapulmonary TB, presumptive end
 //                   date, and the Malnutrition section (#malnutrition-clinical-assessment).
 //
-// DRAFT: written from the form XML and the LSO-279 test plan; selectors are first guesses. Run it and fix what fails, then remove this note.
 // The Save button is the HFE <submit> tag, so it is `#buttons input.submitButton`, not #submit.
 //
 // Held until Ramohapi answers (LSO-279 findings), so NOT tested here:

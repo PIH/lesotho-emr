@@ -8,8 +8,6 @@ import { SectionFormPage, VISIT_PAGE_URL } from '../../pages';
 // section-exam spec already covers the exam systems in detail. This spec checks what is specific to LSO-279: that the section works on a follow-up
 // encounter, and the Vision exam fields added in Ellen's commit of 21 Dec 2026 (Ishihara left and right, Vision exam comments).
 //
-// DRAFT: selectors are first guesses, copied from section-exam. Run it and fix what fails, then remove this note.
-//
 // Known bugs and behavior held for a decision (LSO-279 testing, 22 Dec 2026):
 //   LSO-320  the neuropathy screen, vibration perception and ankle reflexes show Left/Right labels with no input (F-03). TESTED below (test.fixme).
 //   F-02     the Ishihara fields have no upper limit; Ramohapi is asked what the limit should be. NOT tested: only valid scores are entered here.
