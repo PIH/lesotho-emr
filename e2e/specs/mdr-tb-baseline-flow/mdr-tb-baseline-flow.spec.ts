@@ -43,7 +43,8 @@ test('a clinician completes History, Exam, Diagnosis and Plan on one MDR-TB Base
 
   // Plan
   await page.goto(SectionFormPage.editUrl('section-tb-plan.xml', section));
-  await page.locator('#tb-clinical-assessment textarea').first().fill('Synthetic test: standard MDR regimen per protocol.');
+  // the first textarea is the site of extrapulmonary TB, the second is the DR-TB treatment plan
+  await page.locator('#tb-clinical-assessment textarea').nth(1).fill('Synthetic test: standard MDR regimen per protocol.');
   await page.locator(SAVE_PLAN).click();
   await expect(page).toHaveURL(VISIT_PAGE_URL);
 

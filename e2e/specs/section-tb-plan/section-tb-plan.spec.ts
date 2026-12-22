@@ -5,7 +5,7 @@ import { getEncounterObs } from '../../commands';
 import { SectionFormPage, VISIT_PAGE_URL, addMedication } from '../../pages';
 
 // section-tb-plan.xml: the Plan section ("Clinical assessment and plan") of the MDR-TB Baseline form. Sections: Drug resistant tuberculosis
-// (bacteriological confirmation with a date, drug resistance, disease site tick boxes, DR-TB treatment plan, presumptive end date), HIV
+// (bacteriological confirmation with a date, drug resistance and its profile, three disease site tick boxes, site of extrapulmonary TB, DR-TB treatment plan, presumptive end date), HIV
 // (HIV treatment plan), Malnutrition (tick boxes, complications, therapeutic nutrition plan), Other plan, lab orders, radiology orders,
 // medications (order widget), and Disposition with a next assessment date. The form uses the HFE <submit> tag, so the Save button is
 // `#buttons input.submitButton`, not #submit.
@@ -13,7 +13,9 @@ import { SectionFormPage, VISIT_PAGE_URL, addMedication } from '../../pages';
 // DRAFT: first-guess selectors. Run it and fix what fails.
 //
 // Known bugs and expected behavior (LSO-243 testing, December 2026):
-//   LSO-323  ticking Extra-pulmonary tuberculosis shows no field for the exact sites. TESTED below (test.fixme).
+//   LSO-323  there was no field for the exact sites of extrapulmonary TB. Ellen added a "Site of extrapulmonary TB" text box (LSO-279);
+//            TESTED below.
+//   LSO-325  Profile of drug resistance added (shown when Drug resistance is Confirmed). TESTED below.
 //   LSO-324  an X-ray order shows Expired right after saving, and X-ray orders also appear on the Lab Orders page. NOT tested here: the
 //            order is made with the separate Order X-Ray form, which this draft does not cover.
 //   Fixed by Ellen: the field under the HIV heading is now "HIV treatment plan", and "DR-TB treatment plan" appears once. TESTED below.
@@ -36,6 +38,9 @@ test.describe('section-tb-plan', () => {
     await expect(page.locator(SAVE)).toBeVisible();
   };
   const textareaOf = (page: Page, sectionId: string) => page.locator(`#${sectionId} textarea`).first();
+  // In #tb-clinical-assessment the first textarea is "Site of extrapulmonary TB" and the second is "DR-TB treatment plan".
+  const siteTextarea = (page: Page) => page.locator('#tb-clinical-assessment textarea').nth(0);
+  const drPlanTextarea = (page: Page) => page.locator('#tb-clinical-assessment textarea').nth(1);
   const save = async (page: Page) => {
     await page.locator(SAVE).click();
     await expect(page).toHaveURL(VISIT_PAGE_URL);
@@ -70,27 +75,47 @@ test.describe('section-tb-plan', () => {
     await expect(page.locator('#tbTestDate')).toBeHidden();
   });
 
-  test('the disease site has four tick boxes', async ({ page, createSectionEncounter }) => {
+  test('the disease site has three tick boxes (sepsis, pulmonary, extra-pulmonary)', async ({ page, createSectionEncounter }) => {
     await open(page, createSectionEncounter);
-    // sepsis, pulmonary TB, extra-pulmonary TB, disseminated TB
-    await expect(page.locator('#tb-clinical-assessment input[type=checkbox]')).toHaveCount(4);
+    await expect(page.locator('#tb-clinical-assessment input[type=checkbox]')).toHaveCount(3);
+    await expect(page.locator('#tb-clinical-assessment')).not.toContainText('Disseminated tuberculosis');
   });
 
-  // LSO-323: ticking Extra-pulmonary TB reveals nothing. Intended behavior: a field for the exact sites. Adjust the selector to the field
-  // once it exists, and remove test.fixme() when LSO-323 is done.
-  test('Extra-pulmonary tuberculosis reveals a field for the exact sites (LSO-323)', async ({ page, createSectionEncounter }) => {
-    test.fixme();
+  // LSO-325: shown only while Drug resistance is Confirmed.
+  test('Profile of drug resistance shows for Confirmed resistance, has nine options and saves', async ({ page, createSectionEncounter, api }) => {
     await open(page, createSectionEncounter);
-    const before = await page.locator('#tb-clinical-assessment input:visible, #tb-clinical-assessment textarea:visible').count();
-    await page.locator('#tb-clinical-assessment input[type=checkbox]').nth(2).check(); // the third box is Extra-pulmonary TB
-    const after = await page.locator('#tb-clinical-assessment input:visible, #tb-clinical-assessment textarea:visible').count();
-    expect(after).toBeGreaterThan(before);
+    const profile = page.locator('#dr-confirmed-resistance');
+    const resistance = page.locator('#drConfirmation');
+    await resistance.getByLabel('Unconfirmed', { exact: true }).check();
+    await expect(profile).toBeHidden();
+    await resistance.getByLabel('Confirmed', { exact: true }).check();
+    await expect(profile).toBeVisible();
+    await expect(profile.locator('input[type=radio]')).toHaveCount(9);
+    await profile.getByLabel('Pre-XDR TB (FQ)', { exact: true }).check();
+    await save(page);
+    expect((await obsDisplays(api)).some((d) => d.includes('pre-xdr tb (fq)'))).toBeTruthy();
+
+    await page.goto(SectionFormPage.editUrl(FORM, section));
+    await expect(page.locator('#dr-confirmed-resistance').getByLabel('Pre-XDR TB (FQ)', { exact: true })).toBeChecked();
+  });
+
+  // LSO-323: the "Site of extrapulmonary TB" text box was added in LSO-279. It is always visible and not tied to the tick box.
+  test('the site of extrapulmonary TB can be entered and saved (LSO-323)', async ({ page, createSectionEncounter, api }) => {
+    await open(page, createSectionEncounter);
+    await expect(page.locator('#tb-clinical-assessment')).toContainText('Site of extrapulmonary TB');
+    await page.locator('#tb-clinical-assessment input[type=checkbox]').nth(2).check(); // Extra-pulmonary TB
+    await siteTextarea(page).fill('Synthetic test: pleura and lymph nodes');
+    await save(page);
+    expect((await obsDisplays(api)).some((d) => d.includes('pleura and lymph nodes'))).toBeTruthy();
+
+    await page.goto(SectionFormPage.editUrl(FORM, section));
+    await expect(siteTextarea(page)).toHaveValue('Synthetic test: pleura and lymph nodes');
   });
 
   test('saves the plan texts, disease site and disposition, and reopening shows them', async ({ page, createSectionEncounter, api }) => {
     await open(page, createSectionEncounter);
     await page.locator('#tb-clinical-assessment input[type=checkbox]').nth(1).check(); // pulmonary TB
-    await textareaOf(page, 'tb-clinical-assessment').fill('Synthetic test: standard MDR regimen per protocol.');
+    await drPlanTextarea(page).fill('Synthetic test: standard MDR regimen per protocol.');
     await textareaOf(page, 'hiv-clinical-assessment').fill('Synthetic test: continue ART, check viral load.');
     await textareaOf(page, 'malnutrition-clinical-assessment').fill('Synthetic test: therapeutic feeding.');
     await textareaOf(page, 'other-plan').fill('Synthetic test: other plan.');
@@ -107,7 +132,7 @@ test.describe('section-tb-plan', () => {
     expect(has('disposition')).toBeTruthy();
 
     await page.goto(SectionFormPage.editUrl(FORM, section));
-    await expect(textareaOf(page, 'tb-clinical-assessment')).toHaveValue('Synthetic test: standard MDR regimen per protocol.');
+    await expect(drPlanTextarea(page)).toHaveValue('Synthetic test: standard MDR regimen per protocol.');
     await expect(textareaOf(page, 'hiv-clinical-assessment')).toHaveValue('Synthetic test: continue ART, check viral load.');
     await expect(textareaOf(page, 'malnutrition-clinical-assessment')).toHaveValue('Synthetic test: therapeutic feeding.');
     await expect(page.locator('#tb-clinical-assessment input[type=checkbox]').nth(1)).toBeChecked();
